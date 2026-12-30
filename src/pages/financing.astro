@@ -6,7 +6,7 @@ import { companyInfo } from '../data/services';
 
 const applyUrl = 'https://www.hfsfinancial.net/promo/68964315c335b0801fb43dde/';
 
-// Wording from the Dec 29, 2026 compliance draft (item 3). Pending attorney review.
+// Wording approved for publication Dec 30, 2026. Attribute lender terms to HFS or the lender; don't promise them ourselves.
 const disclosure =
   "Financing is provided by an independent third-party lender. Action Renovations LLC is not a lender and does not arrange or guarantee loans. We only provide a link to HFS Financial, an independent third party. You deal directly with the lender, and any approved loan funds go directly to you. All terms, rates, and approval are subject to the lender's credit approval. Not all applicants will qualify.";
 
@@ -14,11 +14,10 @@ const steps = [
   { title: 'Scan or click to inquire', body: 'Starting an inquiry takes about a minute.' },
   {
     title: 'Soft credit check only',
-    body: 'HFS performs a soft credit check to get your loan terms — this has no impact on your credit score.',
+    body: 'HFS says its initial credit check is a soft check and won’t affect your credit score.',
   },
   {
-    title: 'Get your terms within 24 hours',
-    body: 'Once conditionally approved, you’ll be presented with loan terms.',
+    title: 'HFS will present your loan terms if you’re conditionally approved',
   },
   {
     title: 'Funds go straight to you',
@@ -27,10 +26,9 @@ const steps = [
 ];
 
 const benefits = [
-  'Direct-to-consumer funded',
-  'No impact on credit to get terms',
+  'If approved, the lender sends the funds directly to you',
+  'HFS says its initial credit check is a soft check',
   'No home equity or appraisal required',
-  'Industry-leading terms',
   'Finance any home improvement',
   "Flexible financing, subject to the lender's credit approval",
 ];
@@ -97,8 +95,7 @@ const benefits = [
   <section class="py-20 bg-gray-50">
     <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-14 max-w-2xl mx-auto">
-        <p class="text-gold-600 font-semibold uppercase tracking-widest text-sm mb-3">How It Works</p>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink">From Inquiry to Funded in Days</h2>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink">How It Works</h2>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
         {steps.map((step, i) => (
@@ -107,7 +104,7 @@ const benefits = [
               {i + 1}
             </div>
             <h3 class="font-display font-bold text-ink mb-2">{step.title}</h3>
-            <p class="text-sm text-ink/60 leading-relaxed">{step.body}</p>
+            {step.body && <p class="text-sm text-ink/60 leading-relaxed">{step.body}</p>}
           </div>
         ))}
       </div>
