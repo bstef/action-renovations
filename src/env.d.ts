@@ -8,5 +8,5 @@ declare namespace App {
 }
 
 interface Env {
-  ZAPIER_LEAD_WEBHOOK_URL?: string;
+  QUOTE_EMAIL_URL?: string;
 }

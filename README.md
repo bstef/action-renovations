@@ -1,8 +1,8 @@
 # Action Renovations LLC — Website
 
 Marketing site for Action Renovations LLC, built with [Astro](https://astro.build) and deployed to
-[Cloudflare Pages](https://pages.cloudflare.com/). Leads submitted on the site are forwarded to
-Housecall Pro via a Zapier webhook.
+[Cloudflare Pages](https://pages.cloudflare.com/). Quote requests are emailed to
+the sales inbox through Google Workspace.
 
 **Live:** [actionrenos.com](https://actionrenos.com) and
 [action-renovations.pages.dev](https://action-renovations.pages.dev). The main
@@ -59,7 +59,7 @@ hamburger menu instead. If you add another top-level nav item, re-check this at 
 
 ```bash
 npm install
-cp .dev.vars.example .dev.vars   # then fill in ZAPIER_LEAD_WEBHOOK_URL (see "Lead pipeline")
+cp .dev.vars.example .dev.vars   # then fill in QUOTE_EMAIL_URL (see "Lead pipeline")
 npm run dev
 ```
 
@@ -74,47 +74,19 @@ npm run dev
 
 ## Lead pipeline
 
-**Status: live and tested.** All leads — from the website, Facebook/Instagram Lead Ads, and Google
-Ads lead forms — land in Housecall Pro as a **Customer + Lead**. Since the Housecall Pro plan in
-use doesn't include self-serve Public API access (that requires the MAX or XL plan), the
-integration goes through **Zapier's official Housecall Pro app** instead, which authenticates via
-your own HCP login inside Zapier — no API key needed.
+Quote form → `/api/lead` (`src/pages/api/lead.ts`, validates it) → Google Apps Script
+(`scripts/quote-email.gs`) → email to sales@actionrenovations.net. Replying to that email goes to the customer.
+Requests are not added to Housecall Pro automatically. Zapier is not used.
 
-### 1. Website → Zapier → Housecall Pro (done)
+Setup, signed in to the Action Renovations Google Workspace account:
 
-The website's Zap (Webhooks by Zapier "Catch Hook" → Housecall Pro "Create Lead") is built and
-live. The webhook URL is stored as the `ZAPIER_LEAD_WEBHOOK_URL` secret on the Cloudflare Pages
-project — **not** in this repo. To change it:
+1. At script.google.com, create a project and paste in `scripts/quote-email.gs`.
+2. Deploy → New deployment → Web app. Execute as: **Me**. Who has access: **Anyone**. Approve the email permission.
+3. Copy the web app URL (it ends in `/exec`). Treat it like a password: anyone who has it can send mail to the inbox.
+4. In Cloudflare, open Workers & Pages → action-renovations → Settings → Variables and Secrets, and add it for
+   Production as the secret `QUOTE_EMAIL_URL`. Secrets take effect on the next deployment.
 
-```bash
-npx wrangler pages secret put ZAPIER_LEAD_WEBHOOK_URL --project-name=action-renovations
-```
-
-then redeploy (secrets only take effect on the next deployment, not retroactively on existing ones).
-
-The site's `/api/lead` function (`src/pages/api/lead.ts`) validates the form submission
-server-side and POSTs it as JSON to that webhook URL. If `ZAPIER_LEAD_WEBHOOK_URL` isn't set,
-submissions are accepted (so the form doesn't break for visitors) but only logged, not forwarded —
-check the Cloudflare Worker logs if leads seem to be going nowhere.
-
-### 2. Facebook / Instagram Lead Ads → Zapier → Housecall Pro (not yet built)
-
-1. New Zap: **Trigger = "Facebook Lead Ads" → "New Lead"** (pick the Page + Form).
-   Note: Facebook Lead Ads is a "Premium" Zapier app and may require a paid Zapier plan.
-2. Action = **Housecall Pro → Create Lead**, mapping the ad form's fields the same way as the
-   website Zap, with `source` set to a static value of `"facebook"`.
-
-### 3. Google Ads Lead Form → Zapier → Housecall Pro (not yet built)
-
-1. New Zap: **Trigger = "Google Ads" → "New Lead Form Submission"**.
-2. Action = **Housecall Pro → Create Lead**, same field mapping, `source` = `"google"`.
-
-### Later: routing to a marketing team
-
-Once the marketing team's actual workflow is defined, this is the one place to change:
-`src/pages/api/lead.ts` (for website leads) and/or the Zaps above (for ad leads) can fan out to
-additional destinations — e.g. a Slack notification, an email via a transactional email API, or
-tagging the HCP lead for a specific pipeline/team member.
+If the secret is missing or the email isn't confirmed, the form asks the visitor to call instead.
 
 ## Service area map
 
@@ -292,7 +264,7 @@ Settings → Builds):
 > pushes stop showing up live, check the deployment list for failures first:
 > `npx wrangler pages deployment list --project-name=action-renovations`.
 
-The `ZAPIER_LEAD_WEBHOOK_URL` secret (see "Lead pipeline") lives on the Pages project, so it applies
+The `QUOTE_EMAIL_URL` secret (see "Lead pipeline") lives on the Pages project, so it applies
 to Git builds with no extra setup. The CARTO key is in source (see "Service area map").
 
 **Manual deploy (fallback):** direct upload with Wrangler still works if you need to ship without

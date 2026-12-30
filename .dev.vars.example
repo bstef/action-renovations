@@ -1,7 +1,5 @@
 # Copy this file to `.dev.vars` for local development (never commit `.dev.vars`).
-# In production, set this as a secret on the Cloudflare Pages project instead:
-#   wrangler pages secret put ZAPIER_LEAD_WEBHOOK_URL
+# In production, set this as a secret on the Cloudflare Pages project instead.
 #
-# This should be a "Catch Hook" trigger URL from a Zapier Zap (Webhooks by Zapier -> Housecall Pro: Create Lead).
-# See README.md for how to set up the Zap.
-ZAPIER_LEAD_WEBHOOK_URL=
+# Web app URL of the Google Apps Script in scripts/quote-email.gs. See "Lead pipeline" in README.md.
+QUOTE_EMAIL_URL=

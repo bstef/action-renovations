@@ -44,7 +44,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
   }
 
   const env = (locals as { runtime?: { env?: Record<string, string | undefined> } }).runtime?.env ?? {};
-  const webhookUrl = env.ZAPIER_LEAD_WEBHOOK_URL;
+  const webhookUrl = env.QUOTE_EMAIL_URL;
 
   const lead = {
     firstName,
@@ -60,26 +60,26 @@ export const POST: APIRoute = async ({ request, locals }) => {
   };
 
   if (!webhookUrl) {
-    // No webhook configured yet — accept the lead but log it so nothing is silently lost
-    // while the Zapier -> Housecall Pro connection is being set up.
-    console.warn('ZAPIER_LEAD_WEBHOOK_URL is not set; lead was not forwarded.', lead);
-    return new Response(JSON.stringify({ ok: true, forwarded: false }), { status: 200 });
+    // Tell the visitor to call instead of pretending the request was received.
+    console.error('QUOTE_EMAIL_URL is not set; quote request was not delivered.');
+    return new Response(JSON.stringify({ error: 'Failed to forward lead' }), { status: 500 });
   }
 
   try {
-    const zapierRes = await fetch(webhookUrl, {
+    const res = await fetch(webhookUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(lead),
     });
-
-    if (!zapierRes.ok) {
-      console.error('Zapier webhook returned an error', zapierRes.status, await zapierRes.text());
-      return new Response(JSON.stringify({ error: 'Failed to forward lead' }), { status: 502 });
+    // Apps Script answers 200 even for its own error pages, so check for the script's own reply.
+    const result = (await res.json().catch(() => null)) as { ok?: boolean } | null;
+    if (!res.ok || result?.ok !== true) {
+      console.error('Quote email script did not confirm delivery', res.status);
+      return new Response(JSON.stringify({ error: 'Failed to forward lead' }), { status: 500 });
     }
   } catch (err) {
-    console.error('Failed to reach Zapier webhook', err);
-    return new Response(JSON.stringify({ error: 'Failed to forward lead' }), { status: 502 });
+    console.error('Failed to reach the quote email script', err);
+    return new Response(JSON.stringify({ error: 'Failed to forward lead' }), { status: 500 });
   }
 
   return new Response(JSON.stringify({ ok: true, forwarded: true }), { status: 200 });
