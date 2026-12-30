@@ -205,6 +205,23 @@ but those turned out to be stock images bundled with the Housecall Pro / Duda we
 licensed to that platform, not to Action Renovations, so reusing them on an independent site
 wasn't safe. They were replaced with the Pexels photos here instead.
 
+Sources, each checked on 2026-12-30 as marked "License: Free" on its Pexels page
+([licence terms](https://www.pexels.com/license/)). Add a row here whenever a photo changes.
+
+| File in `public/images/` | Pexels photo | Photographer |
+|---|---|---|
+| `hero-banner.jpg` | [7166645](https://www.pexels.com/photo/7166645/) | Max Vakhtbovych |
+| `about-hero.jpg` | [18285887](https://www.pexels.com/photo/18285887/) | edithub pro |
+| `services/kitchen.jpg` | [4030055](https://www.pexels.com/photo/4030055/) | Curtis Adams |
+| `services/bathroom.jpg` | [7045908](https://www.pexels.com/photo/7045908/) | Max Vakhtbovych |
+| `services/tile.jpg` | [22589689](https://www.pexels.com/photo/22589689/) | Jan van der Wolf |
+| `services/carpeting.jpg` | [18285958](https://www.pexels.com/photo/18285958/) | edithub pro |
+| `services/painting.jpg` | [1669754](https://www.pexels.com/photo/1669754/) | Malte Luk |
+| `services/electrical.jpg` | [34526423](https://www.pexels.com/photo/34526423/) | mickael ange konan |
+| `services/plumbing.jpg` | [13726337](https://www.pexels.com/photo/13726337/) | Markus Winkler |
+| `services/driveways.jpg` | [24524484](https://www.pexels.com/photo/24524484/) | Thomas P |
+| `services/roofing.jpg` | [29114658](https://www.pexels.com/photo/29114658/) | Jan van der Wolf |
+
 **Action item:** swap these for real photos of Action Renovations' own completed jobs as they
 become available — both the per-service images (`public/images/services/`) and the `/our-work`
 gallery (`src/pages/our-work.astro`), which currently shows one stock photo per category rather
