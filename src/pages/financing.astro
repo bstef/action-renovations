@@ -3,6 +3,7 @@ export const prerender = true;
 import Layout from '../layouts/Layout.astro';
 import ContactStrip from '../components/ContactStrip.astro';
 import { companyInfo } from '../data/services';
+import PhotoTag from '../components/PhotoTag.astro';
 
 const applyUrl = 'https://www.hfsfinancial.net/promo/68964315c335b0801fb43dde/';
 const flyerUrl = '/documents/action-renovations-hfs-financing-flyer.pdf';
@@ -39,6 +40,7 @@ const benefits = [
 >
   <section class="relative py-20 sm:py-28 overflow-hidden bg-ink">
     <img src="/images/hero-banner.jpg" alt="" class="absolute inset-0 h-full w-full object-cover opacity-25" />
+    <PhotoTag />
     <div class="absolute inset-0 bg-gradient-to-b from-ink/40 via-ink/80 to-ink"></div>
     <div class="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
       <div class="inline-flex items-center gap-3 rounded-xl bg-white px-5 py-3 shadow-lg mb-8">
