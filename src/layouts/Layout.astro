@@ -1,7 +1,7 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { companyInfo } from '../data/services';
+import { companyInfo, serviceAreas, socialLinks } from '../data/services';
 import '../styles/global.css';
 
 interface Props {
@@ -9,6 +9,27 @@ interface Props {
   description: string;
 }
 const { title, description } = Astro.props;
+const ogImage = new URL('/images/hero-banner.jpg', Astro.site).href;
+const businessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HomeAndConstructionBusiness',
+  name: companyInfo.name,
+  url: new URL('/', Astro.site).href,
+  telephone: companyInfo.phoneHref.replace('tel:', ''),
+  email: companyInfo.email,
+  image: ogImage,
+  logo: new URL('/images/brand/logo-dark.png', Astro.site).href,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: companyInfo.address.street,
+    addressLocality: companyInfo.address.city,
+    addressRegion: companyInfo.address.state,
+    postalCode: companyInfo.address.zip,
+    addressCountry: 'US',
+  },
+  areaServed: serviceAreas,
+  sameAs: socialLinks.map((link) => link.url),
+};
 ---
 
 <!doctype html>
@@ -24,7 +45,9 @@ const { title, description } = Astro.props;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="/images/hero-banner.jpg" />
+    <meta property="og:image" content={ogImage} />
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(businessSchema)} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

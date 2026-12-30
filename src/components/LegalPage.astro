@@ -7,6 +7,8 @@ interface Props {
   description: string;
 }
 const { heading, title, description } = Astro.props;
+// Set to the day these pages go live, and update it whenever their text changes.
+const effectiveDate = 'December 30, 2026';
 ---
 
 <Layout title={title} description={description}>
@@ -18,12 +20,7 @@ const { heading, title, description } = Astro.props;
 
   <section class="py-14 bg-white">
     <div class="legal mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-ink/80 leading-relaxed">
-      {/* Remove this notice and every <mark> once partners and an attorney have approved the text. */}
-      <div class="mb-10 rounded-lg border-2 border-red-600 bg-red-50 p-4 text-sm text-red-800">
-        <strong>Draft for partner and attorney review. Not approved for publication.</strong>
-        <mark>Highlighted text</mark> was added or changed after the Dec 29, 2026 draft, or still needs confirmation.
-      </div>
-      <p><mark>Effective date: [to be set when published]</mark></p>
+      <p><strong>Effective date: {effectiveDate}</strong></p>
       <slot />
       <h2><slot name="contact-heading">Contact us</slot></h2>
       <p>
@@ -40,5 +37,4 @@ const { heading, title, description } = Astro.props;
   .legal h2 { @apply font-display text-xl font-bold text-ink mt-9 mb-3; }
   .legal p { @apply mb-4; }
   .legal a { @apply text-gold-700 underline; }
-  .legal mark { @apply bg-yellow-200 text-ink px-0.5; }
 </style>

@@ -125,6 +125,8 @@ export const companyInfo = {
   name: 'Action Renovations LLC',
   phone: '(848) 800-2320',
   phoneHref: 'tel:+18488002320',
+  email: 'sales@actionrenovations.net',
+  address: { street: '7 Norman Lane', city: 'Succasunna', state: 'NJ', zip: '07876' },
   tagline: 'Interior & Exterior Renovation Experts',
   serviceRegion: 'Morris & Northern Somerset County, NJ',
   njHicLicense: '13VH14111800',

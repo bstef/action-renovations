@@ -135,24 +135,25 @@ an env var — it's visible in the network tab either way.
 
 ## Financing page (`/financing`)
 
-Covers the HFS Financial partnership: soft-credit-check inquiry, no equity/appraisal required, up
-to 120% project financing, a how-it-works walkthrough, and HFS's required legal disclaimer
-(displayed verbatim — don't edit that text without checking with HFS/legal first). Also linked
-from a banner on the homepage (right under the hero, above the services grid) and from a
-"Financing by HFS" badge in the footer, to the right of the payment-method icons.
+Covers the HFS Financial partnership: soft-credit-check inquiry, no equity/appraisal required, a
+how-it-works walkthrough, and HFS's required legal disclaimer (displayed verbatim — don't edit that
+text without checking with HFS/legal first). The site deliberately makes no "up to 120%" claim and
+states that Action Renovations is not a lender. Also linked from a banner on the homepage (right
+under the hero, above the services grid) and from a financing badge in the footer, to the right of
+the payment-method icons.
 
 - **Apply link** → your personalized HFS promo URL (hardcoded in `src/pages/financing.astro` and
   `src/pages/index.astro` as `applyUrl` / the banner's href).
 - **HFS logo** → `public/images/financing/hfs-logo.webp`, pulled from HFS's own site
   (`hfsfinancial.net`), legitimate to use for a co-marketing/partner page.
-- **Downloadable flyer** → `public/documents/action-renovations-hfs-financing-flyer.pdf`.
+- The HFS flyer download was removed because it advertised "up to 120%"; its old URL redirects here.
 
 ## Online booking (Housecall Pro widget)
 
 The Housecall Pro online-booking script is loaded site-wide in `src/layouts/Layout.astro`, and
 `src/components/BookOnlineButton.astro` is the reusable trigger — it renders a plain `<button>`
 whose `onclick` calls `window.HCPWidget.openModal()`, matching HCP's own recommended snippet
-exactly. It's placed in: the header top bar, the homepage hero (primary CTA), the `ContactStrip`
+exactly. It's placed in: the header top bar, the homepage hero (secondary link under Get a Free Quote), the `ContactStrip`
 component (shown on most pages), each service page (above the quote form), and the contact page.
 Booking config (token, org name, and the fallback booking-page URL) lives in `companyInfo` in
 `src/data/services.ts`.

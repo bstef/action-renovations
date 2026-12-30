@@ -6,11 +6,10 @@ import { companyInfo } from '../data/services';
 import PhotoTag from '../components/PhotoTag.astro';
 
 const applyUrl = 'https://www.hfsfinancial.net/promo/68964315c335b0801fb43dde/';
-const flyerUrl = '/documents/action-renovations-hfs-financing-flyer.pdf';
 
 // Wording from the Dec 29, 2026 compliance draft (item 3). Pending attorney review.
 const disclosure =
-  "Financing is provided by an independent third-party lender. Action Renovations LLC is not a lender and does not arrange or guarantee loans. We only provide a link to HFS Financial, an independent third party. You deal directly with the lender, and any approved loan funds go directly to you. All terms, rates, and approval are subject to the lender's credit approval. The lender advertises financing of up to 120% of project cost for qualified applicants. Not all applicants will qualify.";
+  "Financing is provided by an independent third-party lender. Action Renovations LLC is not a lender and does not arrange or guarantee loans. We only provide a link to HFS Financial, an independent third party. You deal directly with the lender, and any approved loan funds go directly to you. All terms, rates, and approval are subject to the lender's credit approval. Not all applicants will qualify.";
 
 const steps = [
   { title: 'Scan or click to inquire', body: 'Starting an inquiry takes about a minute.' },
@@ -34,13 +33,13 @@ const benefits = [
   'No home equity or appraisal required',
   'Industry-leading terms',
   'Finance any home improvement',
-  "The lender advertises financing of up to 120% of project cost, subject to the lender's credit approval",
+  "Flexible financing, subject to the lender's credit approval",
 ];
 ---
 
 <Layout
   title="Financing Options | Action Renovations LLC | Morris County, NJ"
-  description="Explore independent third-party financing through HFS Financial. The lender advertises financing of up to 120% of project cost. Action Renovations LLC is not a lender and does not arrange or guarantee loans. All terms, rates, and approval are subject to the lender's credit approval."
+  description="Explore third-party financing through HFS Financial, subject to credit approval and lender terms. Action Renovations LLC is not a lender and does not arrange or guarantee loans."
 >
   <section class="relative py-20 sm:py-28 overflow-hidden bg-ink">
     <img src="/images/hero-banner.jpg" alt="" class="absolute inset-0 h-full w-full object-cover opacity-25" />
@@ -57,8 +56,7 @@ const benefits = [
       <p class="text-white/80 text-lg leading-relaxed max-w-2xl mx-auto mb-10">
         Action Renovations LLC provides a link for customers who want to explore home improvement financing through
         HFS Financial, an independent third party. Financing is provided by an independent third-party lender. The
-        lender advertises an initial soft credit inquiry with no home equity or appraisal required, and financing of
-        up to <strong class="text-gold-300">120%</strong> of project cost for qualified customers.
+        lender advertises an initial soft credit inquiry with no home equity or appraisal required.
       </p>
       <div class="flex flex-wrap items-center justify-center gap-4">
         <a
@@ -68,14 +66,6 @@ const benefits = [
           class="inline-flex items-center rounded-md bg-gold-400 px-8 py-4 text-sm font-bold uppercase tracking-wide text-ink shadow-lg hover:bg-gold-300 transition-colors"
         >
           Check Your Financing Options Through HFS Financial
-        </a>
-        <a
-          href={flyerUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center rounded-md border-2 border-white/70 px-8 py-4 text-sm font-bold uppercase tracking-wide text-white hover:bg-white hover:text-ink transition-colors"
-        >
-          Download Flyer (PDF)
         </a>
       </div>
       <p class="mt-8 text-sm text-white/70 leading-relaxed max-w-2xl mx-auto">{disclosure}</p>
@@ -122,20 +112,6 @@ const benefits = [
             <p class="text-sm text-ink/60 leading-relaxed">{step.body}</p>
           </div>
         ))}
-      </div>
-
-      <div class="mt-14 rounded-2xl bg-ink p-8 sm:p-10">
-        <p class="text-gold-300 font-semibold uppercase tracking-widest text-xs mb-3">Example</p>
-        <p class="text-white text-lg leading-relaxed">
-          The lender advertises financing of up to <strong class="text-gold-300">120%</strong> of your total project
-          cost, subject to the lender's credit approval.
-        </p>
-        <p class="text-white/70 mt-4">
-          Example, based on the financing advertised through HFS Financial: if your total project cost is
-          <strong class="text-white">$100,000</strong>, the lender may approve up to
-          <strong class="text-white">$120,000</strong>, which is 120% of the project cost. This example is not an offer
-          or a guarantee. Action Renovations LLC is not a lender and does not arrange or guarantee loans.
-        </p>
       </div>
     </div>
   </section>

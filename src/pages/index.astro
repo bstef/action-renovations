@@ -16,7 +16,7 @@ const stats = [
 
 <Layout
   title="Action Renovations LLC | Home Renovations in Morris County, NJ"
-  description="Action Renovations LLC specializes in value-adding home renovations across Morris County, NJ — kitchens, bathrooms, flooring, electrical, plumbing, and more. Electrical and plumbing work is performed by licensed NJ electrical and plumbing subcontractors."
+  description="Home renovations in Morris & Somerset Counties, NJ. Electrical and plumbing work is performed by licensed NJ electrical and plumbing subcontractors."
 >
   <section class="relative h-[600px] sm:h-[680px] flex items-center overflow-hidden">
     <img src="/images/hero-banner.jpg" alt="Renovated kitchen" class="absolute inset-0 h-full w-full object-cover" />
@@ -32,14 +32,16 @@ const stats = [
         Specializing in renovation projects that do more than just update aesthetics; we focus on adding
         substantial value to your home.
       </p>
-      <div class="mt-8 flex flex-wrap gap-4">
-        <BookOnlineButton class="inline-flex items-center rounded-md bg-gold-400 px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-ink shadow-lg hover:bg-gold-300 transition-colors" />
-        <a href="/contact" class="inline-flex items-center rounded-md border-2 border-white px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-white hover:bg-white hover:text-ink transition-colors">
+      <div class="mt-8 flex flex-col items-start gap-5">
+        <a href="/contact/" class="inline-flex items-center rounded-md bg-gold-400 px-10 py-4 text-base font-bold uppercase tracking-wide text-ink shadow-lg hover:bg-gold-300 transition-colors">
           Get a Free Quote
         </a>
-        <a href={companyInfo.phoneHref} class="inline-flex items-center rounded-md border-2 border-white/60 px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-white/90 hover:bg-white hover:text-ink transition-colors">
-          Give Us a Call
-        </a>
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-semibold text-white">
+          <BookOnlineButton class="underline underline-offset-4 hover:text-gold-300 transition-colors" />
+          <a href={companyInfo.phoneHref} class="underline underline-offset-4 hover:text-gold-300 transition-colors">
+            Call {companyInfo.phone}
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -51,20 +53,9 @@ const stats = [
         <img src="/images/financing/hfs-logo.webp" alt="HFS Financial — Home Improvement Loans" class="h-8 w-auto" />
       </div>
       <div class="flex-1 text-center lg:text-left">
-        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
-          Finance Your Project — Lender Advertises Up to <span class="text-gold-300">120%</span> Financing
-        </h2>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Flexible Financing Available</h2>
         <p class="text-white/70 mt-2 max-w-2xl">
-          Contact the third-party lender through HFS Financial. According to the lender, an initial inquiry uses a soft
-          credit check, with no home equity or appraisal required.
-        </p>
-        {/* Wording from the Dec 29, 2026 compliance draft (item 3a). Pending attorney review. */}
-        <p class="mt-3 text-xs leading-relaxed text-white/60 max-w-2xl">
-          Financing is provided by an independent third-party lender. Action Renovations LLC is not a lender and does
-          not arrange or guarantee loans. We only provide a link to HFS Financial, an independent third party. You deal
-          directly with the lender, and any approved loan funds go directly to you. All terms, rates, and approval are
-          subject to the lender's credit approval. The lender advertises financing of up to 120% of project cost for
-          qualified applicants. Not all applicants will qualify.
+          Financing offered through third-party lenders, subject to credit approval and lender terms.
         </p>
       </div>
       <a
