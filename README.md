@@ -237,7 +237,8 @@ Sources, each checked on 2026-12-30 as marked "License: Free" on its Pexels page
 | `services/driveways.jpg` | [24524484](https://www.pexels.com/photo/24524484/) | Thomas P |
 | `services/roofing.jpg` | [29114658](https://www.pexels.com/photo/29114658/) | Jan van der Wolf |
 
-Every stock photo outside the homepage carries a "Stock photo · Pexels" tag (`src/components/PhotoTag.astro`).
+Each stock photo's `<img>` tag carries `data-photo-source="Pexels stock photo"`, which visitors don't see; remove it
+when you swap in your own photo. The visible notice that photos are stock images is on `/our-work` and in the Terms of Use.
 
 **Action item:** swap these for real photos of Action Renovations' own completed jobs as they
 become available — both the per-service images (`public/images/services/`) and the `/our-work`

@@ -4,7 +4,6 @@ import Layout from '../layouts/Layout.astro';
 import ContactStrip from '../components/ContactStrip.astro';
 import ServiceAreaMap from '../components/ServiceAreaMap.astro';
 import { serviceAreas, companyInfo } from '../data/services';
-import PhotoTag from '../components/PhotoTag.astro';
 ---
 
 <Layout
@@ -12,8 +11,7 @@ import PhotoTag from '../components/PhotoTag.astro';
   description="Action Renovations LLC proudly serves Morristown, Bernardsville, Mendham, Rockaway, Cedar Knolls, Peapack-Gladstone, Far Hills, Bernards Township, Bedminster, and all of Morris County and northern Somerset County, NJ."
 >
   <section class="relative h-72 flex items-center overflow-hidden">
-    <img src="/images/hero-banner.jpg" alt="Morris and Northern Somerset County, NJ" class="absolute inset-0 h-full w-full object-cover" />
-    <PhotoTag />
+    <img data-photo-source="Pexels stock photo" src="/images/hero-banner.jpg" alt="Morris and Northern Somerset County, NJ" class="absolute inset-0 h-full w-full object-cover" />
     <div class="absolute inset-0 bg-black/60"></div>
     <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-white">Service Area</h1>

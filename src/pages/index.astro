@@ -19,7 +19,7 @@ const stats = [
   description="Home renovations in Morris & Somerset Counties, NJ. Electrical and plumbing work is performed by licensed NJ electrical and plumbing subcontractors."
 >
   <section class="relative h-[600px] sm:h-[680px] flex items-center overflow-hidden">
-    <img src="/images/hero-banner.jpg" alt="Renovated kitchen" class="absolute inset-0 h-full w-full object-cover" />
+    <img data-photo-source="Pexels stock photo" src="/images/hero-banner.jpg" alt="Renovated kitchen" class="absolute inset-0 h-full w-full object-cover" />
     <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/10"></div>
     <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full">
       <p class="text-gold-300 font-semibold uppercase tracking-widest text-sm mb-4">
@@ -93,7 +93,7 @@ const stats = [
         </p>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-        {services.map((service) => <ServiceCard service={service} photoTag={false} />)}
+        {services.map((service) => <ServiceCard service={service} />)}
       </div>
       <div class="text-center mt-12">
         <a href="/services" class="inline-flex items-center rounded-md bg-ink px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-white hover:bg-ink-light transition-colors">
@@ -106,7 +106,7 @@ const stats = [
   <section class="py-20 bg-white">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
       <div class="relative h-96 rounded-2xl overflow-hidden shadow-xl">
-        <img src="/images/about-hero.jpg" alt="Modern kitchen design" class="h-full w-full object-cover" />
+        <img data-photo-source="Pexels stock photo" src="/images/about-hero.jpg" alt="Modern kitchen design" class="h-full w-full object-cover" />
       </div>
       <div>
         <p class="text-gold-600 font-semibold uppercase tracking-widest text-sm mb-3">Areas We Serve</p>

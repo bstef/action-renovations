@@ -4,7 +4,6 @@ import Layout from '../layouts/Layout.astro';
 import LeadForm from '../components/LeadForm.astro';
 import BookOnlineButton from '../components/BookOnlineButton.astro';
 import { companyInfo, serviceAreas } from '../data/services';
-import PhotoTag from '../components/PhotoTag.astro';
 ---
 
 <Layout
@@ -12,8 +11,7 @@ import PhotoTag from '../components/PhotoTag.astro';
   description="Get in touch with Action Renovations LLC for a free renovation quote in Morris County, NJ. Call, chat, or request a quote online."
 >
   <section class="relative h-72 flex items-center overflow-hidden">
-    <img src="/images/hero-banner.jpg" alt="Contact Action Renovations" class="absolute inset-0 h-full w-full object-cover" />
-    <PhotoTag />
+    <img data-photo-source="Pexels stock photo" src="/images/hero-banner.jpg" alt="Contact Action Renovations" class="absolute inset-0 h-full w-full object-cover" />
     <div class="absolute inset-0 bg-black/60"></div>
     <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-white">Contact Us</h1>
