@@ -9,6 +9,10 @@ const facebook = socialLinks.find((link) => link.name === 'Facebook');
 const facebookFeedUrl = facebook
   ? `https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(facebook.url)}&tabs=timeline&width=500&height=700&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true`
   : null;
+
+const instagram = socialLinks.find((link) => link.name === 'Instagram');
+// Instagram's profile embed, also a plain iframe. It shows recent posts from a public account.
+const instagramFeedUrl = instagram ? `${instagram.url}embed/` : null;
 ---
 
 <Layout
@@ -82,5 +86,46 @@ const facebookFeedUrl = facebook
     </section>
   )}
 
+  {instagram && instagramFeedUrl && (
+    <section class="py-20 bg-white">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center mb-10">
+        <p class="text-gold-600 font-semibold uppercase tracking-widest text-sm mb-3">Latest Photos</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink">From Our Instagram</h2>
+      </div>
+      <div class="mx-auto max-w-[540px] px-4">
+        <div class="rounded-2xl bg-white ring-1 ring-black/10 shadow-xl p-3 sm:p-5 overflow-hidden">
+          <iframe
+            id="instagram-feed"
+            src={instagramFeedUrl}
+            width="500"
+            height="500"
+            scrolling="no"
+            title="Action Renovations LLC on Instagram"
+            class="w-full border-0 rounded-lg"
+            loading="lazy"
+            allow="encrypted-media"
+          ></iframe>
+        </div>
+        <p class="mt-6 text-center text-sm text-ink/50">
+          Not loading? <a href={instagram.url} target="_blank" rel="noopener noreferrer" class="font-semibold text-gold-600 hover:text-gold-700">View our profile on Instagram</a>.
+        </p>
+      </div>
+    </section>
+  )}
+
   <ContactStrip />
 </Layout>
+
+<script>
+  // The Instagram embed reports its own height; follow it so there is no blank space below the photos.
+  const frame = document.querySelector<HTMLIFrameElement>('#instagram-feed');
+  window.addEventListener('message', (event) => {
+    if (!frame || event.origin !== 'https://www.instagram.com' || event.source !== frame.contentWindow) return;
+    try {
+      const { type, details } = JSON.parse(event.data);
+      if (type === 'MEASURE' && details?.height > 0) frame.style.height = `${details.height}px`;
+    } catch {
+      // Not a size message.
+    }
+  });
+</script>
