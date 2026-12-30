@@ -42,7 +42,7 @@ The header has two hover dropdowns (desktop) / `<details>` accordions (mobile), 
 directly off `src/data/services.ts` so they can't drift out of sync with the actual pages:
 
 - **Services** → all 9 service pages, plus "View All Services".
-- **Our Work** → `/our-work` ("Project Gallery"), `/reviews` ("Customer Reviews"), and `/social`
+- **Our Work** → `/our-work` ("Services Gallery"), `/reviews` ("Customer Reviews"), and `/social`
   ("Follow Us"). Reviews and Social were folded in here rather than added as their own top-level nav
   items — see the breakpoint note below.
 
