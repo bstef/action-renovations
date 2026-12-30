@@ -1,0 +1,33 @@
+---
+import { companyInfo } from '../data/services';
+
+// Google Analytics 4. It runs only on the real domains, so previews and local copies stay out of the
+// numbers. Quote requests are reported from LeadForm.astro. Nothing a visitor types is sent.
+---
+
+<script is:inline define:vars={{ measurementId: companyInfo.gaMeasurementId }}>
+  if (/^(www\.)?(actionrenovations\.net|actionrenos\.com)$/.test(location.hostname)) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () {
+      window.dataLayer.push(arguments);
+    };
+    window.gtag('js', new Date());
+    window.gtag('config', measurementId);
+
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+    document.head.appendChild(tag);
+
+    // Phone number taps and "Book Online" clicks.
+    document.addEventListener(
+      'click',
+      (event) => {
+        const target = event.target.closest?.('a[href^="tel:"], [data-book-online]');
+        if (!target) return;
+        window.gtag('event', target.matches('[data-book-online]') ? 'book_online_click' : 'phone_click');
+      },
+      true,
+    );
+  }
+</script>

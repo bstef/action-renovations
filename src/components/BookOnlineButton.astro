@@ -11,6 +11,7 @@ const { class: className = '' } = Astro.props;
   type="button"
   data-token={companyInfo.hcpBookingToken}
   data-orgname={companyInfo.hcpOrgName}
+  data-book-online
   class={className}
   onclick="window.HCPWidget && window.HCPWidget.openModal()"
 >

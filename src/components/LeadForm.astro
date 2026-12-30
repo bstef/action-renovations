@@ -15,7 +15,7 @@ const {
   <h3 class="font-display text-2xl font-bold text-ink mb-1">{heading}</h3>
   <p class="text-sm text-ink/60 mb-6">{subheading}</p>
 
-  <form id="lead-form" class="space-y-4" novalidate>
+  <form id="lead-form" method="post" class="space-y-4" novalidate>
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div>
         <label for="firstName" class="block text-xs font-semibold uppercase tracking-wide text-ink/70 mb-1">First Name *</label>
@@ -109,6 +109,7 @@ const {
       });
 
       if (!res.ok) throw new Error('Request failed');
+      (window as Window & { gtag?: (...args: unknown[]) => void }).gtag?.('event', 'generate_lead');
 
       form.reset();
       status.textContent = "Thanks! We've got your request and will be in touch shortly.";

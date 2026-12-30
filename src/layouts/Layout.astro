@@ -1,6 +1,7 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Analytics from '../components/Analytics.astro';
 import { companyInfo, serviceAreas, socialLinks } from '../data/services';
 import '../styles/global.css';
 
@@ -60,6 +61,8 @@ const businessSchema = {
       async
       src={`https://online-booking.housecallpro.com/script.js?token=${companyInfo.hcpBookingToken}&orgName=${companyInfo.hcpOrgName}`}
     ></script>
+
+    <Analytics />
   </head>
   <body class="font-sans">
     <Header />

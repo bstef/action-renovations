@@ -174,6 +174,20 @@ Booking config (token, org name, and the fallback booking-page URL) lives in `co
    test on `actionrenovations.net` once DNS is cut over** — if it's still blank there, check
    Housecall Pro's booking widget settings for a domain allowlist.
 
+## Analytics (Google Analytics 4)
+
+`src/components/Analytics.astro` loads the tag on the real domains only (actionrenovations.net and
+actionrenos.com), so previews and local copies are not counted. The measurement ID is `gaMeasurementId`
+in `src/data/services.ts`; the account belongs to the Action Renovations Google Workspace.
+
+| Event | When |
+|---|---|
+| `generate_lead` | A quote request is sent successfully |
+| `phone_click` | A phone number link is tapped |
+| `book_online_click` | A "Book Online" button is clicked (not whether the booking was finished) |
+
+Never send names, contact details or form text to Google; the Privacy Policy says we don't.
+
 ## Chat bubble (Housecall Pro)
 
 The same Housecall Pro chat widget the old actionrenovations.net site used is loaded on every page,
