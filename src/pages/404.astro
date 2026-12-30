@@ -1,21 +1,80 @@
 ---
 export const prerender = true;
 import Layout from '../layouts/Layout.astro';
-import { companyInfo } from '../data/services';
+import { companyInfo, services } from '../data/services';
+
+// The page is drawn as a floor plan: each service is a room, and the missing page is the room that
+// was never built. These classes place the rooms; a service without one just takes the next cell.
+const placement: Record<string, string> = {
+  'kitchen-overhauls': 'md:col-span-2',
+  'bathroom-makeovers': 'md:col-span-2 md:col-start-5 md:row-start-1',
+  'tile-flooring': 'md:row-start-2 md:col-start-1',
+  carpeting: 'md:row-start-2 md:col-start-2',
+  'painting-and-finishing': 'md:row-start-2 md:col-start-5 md:col-span-2',
+  'electrical-services': 'md:row-start-3 md:col-start-1',
+  'plumbing-services': 'md:row-start-3 md:col-start-2',
+  roofing: 'md:row-start-3 md:col-start-3 md:col-span-2',
+  'driveways-and-walkways': 'col-span-2 md:row-start-3 md:col-start-5',
+};
+const rooms = [...services].sort(
+  (a, b) => Object.keys(placement).indexOf(a.slug) - Object.keys(placement).indexOf(b.slug),
+);
 ---
 
 <Layout title="Page Not Found | Action Renovations LLC" description="The page you're looking for couldn't be found.">
-  <section class="py-32 bg-white text-center">
-    <div class="mx-auto max-w-xl px-4">
-      <p class="font-display text-6xl font-extrabold text-gold-400 mb-4">404</p>
-      <h1 class="font-display text-2xl font-bold text-ink mb-4">Page Not Found</h1>
-      <p class="text-ink/60 mb-8">
-        We couldn't find the page you were looking for. Head back home, or give us a call at
-        <a href={companyInfo.phoneHref} class="text-gold-600 font-semibold">{companyInfo.phone}</a>.
-      </p>
-      <a href="/" class="inline-flex items-center rounded-md bg-gold-400 px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-ink shadow hover:bg-gold-300 transition-colors">
-        Back to Home
-      </a>
+  <section class="bg-gold-50 py-14 sm:py-20">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-ink leading-tight text-balance">
+          This Room Isn't on the Plans
+        </h1>
+        <p class="mt-4 max-w-2xl text-lg text-ink/70 leading-relaxed">
+          The page you're looking for has moved or was never built. Pick a room to see that service, or head back
+          home.
+        </p>
+      </div>
+
+      {/* The dark background showing through the gaps draws the walls. */}
+      <nav aria-label="Our services" class="mt-10 grid grid-cols-2 md:grid-cols-6 gap-1.5 bg-ink p-1.5">
+        <div
+          class="relative col-span-2 flex min-h-[13rem] flex-col items-center justify-center bg-white md:col-start-3 md:row-start-1 md:row-span-2"
+        >
+          <p class="font-display text-7xl sm:text-8xl font-extrabold leading-none text-ink">404</p>
+          <p class="mt-2 text-sm font-semibold text-ink/60">Page not found</p>
+          {/* Door swing, as drawn on a floor plan. */}
+          <svg class="absolute bottom-0 left-8 h-12 w-12 text-ink" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M2 48V4" stroke="currentColor" stroke-width="3"></path>
+            <path d="M2 4c24 0 44 20 44 44" stroke="currentColor" stroke-width="1.5"></path>
+          </svg>
+        </div>
+
+        {rooms.map((service) => (
+          <a
+            href={`/services/${service.slug}/`}
+            class:list={[
+              'group flex min-h-[6.5rem] items-end bg-white p-3 transition-colors hover:bg-gold-400 focus-visible:bg-gold-400 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ink',
+              placement[service.slug],
+            ]}
+          >
+            <span class="font-display text-sm font-bold leading-snug text-ink">{service.name}</span>
+          </a>
+        ))}
+      </nav>
+
+      <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+        <a
+          href="/"
+          class="inline-flex items-center rounded-md bg-ink px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-white shadow hover:bg-ink-light transition-colors"
+        >
+          Back to Home
+        </a>
+        <a href="/contact/" class="font-semibold text-ink underline underline-offset-4 hover:text-gold-700">
+          Get a Free Quote
+        </a>
+        <a href={companyInfo.phoneHref} class="font-semibold text-ink underline underline-offset-4 hover:text-gold-700">
+          Call {companyInfo.phone}
+        </a>
+      </div>
     </div>
   </section>
 </Layout>
