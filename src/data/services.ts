@@ -62,21 +62,21 @@ export const services: Service[] = [
     slug: 'electrical-services',
     name: 'Electrical Services',
     shortDescription:
-      'Licensed electrical work — from essential upgrades and smart home integration to complete rewiring and lighting design.',
+      'Electrical work performed by licensed NJ electrical subcontractors — from essential upgrades and smart home integration to complete rewiring and lighting design.',
     longDescription:
-      'Our licensed team expertly handles everything from essential upgrades and smart home integration to complete rewiring and lighting design. We ensure safety, efficiency, and aesthetic appeal through meticulous workmanship and modern solutions.',
+      'Electrical work performed by licensed NJ electrical subcontractors — everything from essential upgrades and smart home integration to complete rewiring and lighting design. We ensure safety, efficiency, and aesthetic appeal through meticulous workmanship and modern solutions.',
     image: '/images/services/electrical.jpg',
-    highlights: ['Licensed electricians', 'Smart home integration', 'Full rewiring', 'Custom lighting design'],
+    highlights: ['Electrical work performed by licensed NJ electrical subcontractors', 'Smart home integration', 'Full rewiring', 'Custom lighting design'],
   },
   {
     slug: 'plumbing-services',
     name: 'Plumbing Services',
     shortDescription:
-      'Fixture installations, pipe repairs, water heater replacements, and full bathroom plumbing.',
+      'Plumbing work performed by licensed NJ plumbing subcontractors — fixture installations, pipe repairs, water heater replacements, and full bathroom plumbing.',
     longDescription:
-      'Our expert technicians deliver solutions for every need — from fixture installations and pipe repairs to water heater replacements and the full plumbing behind bathroom renovations. We combine technical precision with aesthetic awareness for reliable, long-lasting results.',
+      'Plumbing work performed by licensed NJ plumbing subcontractors — from fixture installations and pipe repairs to water heater replacements and the full plumbing behind bathroom renovations. We combine technical precision with aesthetic awareness for reliable, long-lasting results.',
     image: '/images/services/plumbing.jpg',
-    highlights: ['Fixture installation & repair', 'Pipe repair & replacement', 'Water heater replacement', 'Full bathroom plumbing'],
+    highlights: ['Fixture installation & repair', 'Pipe repair & replacement', 'Water heater replacement', 'Full bathroom plumbing', 'Plumbing work performed by licensed NJ plumbing subcontractors'],
   },
   {
     slug: 'driveways-and-walkways',

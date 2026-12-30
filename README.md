@@ -210,11 +210,15 @@ become available — both the per-service images (`public/images/services/`) and
 gallery (`src/pages/our-work.astro`), which currently shows one stock photo per category rather
 than real project case studies.
 
-## NJ HIC license
+## NJ HIC registration
 
 Displayed in the footer, set in bold display type (`src/data/services.ts` →
-`companyInfo.njHicLicense`, currently `13VH14111800`). Update that one value if the license number
+`companyInfo.njHicLicense`, currently `13VH14111800`). Update that one value if the registration number
 ever changes.
+
+Call it an HIC **registration** ("NJ HIC Registration #…", "NJ HIC Registered"), never a license.
+Electrical and plumbing work is done by licensed NJ subcontractors, and site copy says so rather than
+implying Action Renovations holds those licenses (`src/data/services.ts`, homepage description).
 
 ## Footer (`src/components/Footer.astro`)
 

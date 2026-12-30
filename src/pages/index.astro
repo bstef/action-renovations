@@ -10,13 +10,13 @@ const stats = [
   { value: `${serviceAreaPins.length}+`, label: 'Towns & Communities Served' },
   { value: '2', label: 'Counties — Morris & Somerset' },
   { value: String(services.length), label: 'Renovation Services Offered' },
-  { value: 'Licensed', label: `NJ HIC #${companyInfo.njHicLicense}` },
+  { value: 'NJ HIC Registered', label: `NJ HIC Registration #${companyInfo.njHicLicense}` },
 ];
 ---
 
 <Layout
   title="Action Renovations LLC | Home Renovations in Morris County, NJ"
-  description="Action Renovations LLC specializes in value-adding home renovations across Morris County, NJ — kitchens, bathrooms, flooring, electrical, plumbing, and more."
+  description="Action Renovations LLC specializes in value-adding home renovations across Morris County, NJ — kitchens, bathrooms, flooring, electrical, plumbing, and more. Electrical and plumbing work is performed by licensed NJ electrical and plumbing subcontractors."
 >
   <section class="relative h-[600px] sm:h-[680px] flex items-center overflow-hidden">
     <img src="/images/hero-banner.jpg" alt="Renovated kitchen" class="absolute inset-0 h-full w-full object-cover" />
@@ -141,7 +141,9 @@ const stats = [
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
       {stats.map((stat) => (
         <div>
-          <p class="font-display text-3xl sm:text-4xl font-extrabold text-gold-400">{stat.value}</p>
+          <p class:list={['font-display font-extrabold text-gold-400', stat.value.length > 12 ? 'text-2xl leading-9 sm:leading-10' : 'text-3xl sm:text-4xl']}>
+            {stat.value}
+          </p>
           <p class="mt-2 text-sm text-white/60">{stat.label}</p>
         </div>
       ))}
