@@ -1,0 +1,44 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+interface Props {
+  heading: string;
+  title: string;
+  description: string;
+}
+const { heading, title, description } = Astro.props;
+---
+
+<Layout title={title} description={description}>
+  <section class="bg-ink py-16">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-white">{heading}</h1>
+    </div>
+  </section>
+
+  <section class="py-14 bg-white">
+    <div class="legal mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-ink/80 leading-relaxed">
+      {/* Remove this notice and every <mark> once partners and an attorney have approved the text. */}
+      <div class="mb-10 rounded-lg border-2 border-red-600 bg-red-50 p-4 text-sm text-red-800">
+        <strong>Draft for partner and attorney review. Not approved for publication.</strong>
+        <mark>Highlighted text</mark> was added or changed after the Dec 29, 2026 draft, or still needs confirmation.
+      </div>
+      <p><mark>Effective date: [to be set when published]</mark></p>
+      <slot />
+      <h2><slot name="contact-heading">Contact us</slot></h2>
+      <p>
+        Action Renovations LLC<br />
+        7 Norman Lane, Succasunna, NJ 07876<br />
+        Email: <a href="mailto:sales@actionrenovations.net">sales@actionrenovations.net</a><br />
+        Phone: <a href="tel:+18488002320">(848) 800-2320</a>
+      </p>
+    </div>
+  </section>
+</Layout>
+
+<style is:global>
+  .legal h2 { @apply font-display text-xl font-bold text-ink mt-9 mb-3; }
+  .legal p { @apply mb-4; }
+  .legal a { @apply text-gold-700 underline; }
+  .legal mark { @apply bg-yellow-200 text-ink px-0.5; }
+</style>
