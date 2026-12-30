@@ -8,6 +8,10 @@ import PhotoTag from '../components/PhotoTag.astro';
 const applyUrl = 'https://www.hfsfinancial.net/promo/68964315c335b0801fb43dde/';
 const flyerUrl = '/documents/action-renovations-hfs-financing-flyer.pdf';
 
+// Wording from the Dec 29, 2026 compliance draft (item 3). Pending attorney review.
+const disclosure =
+  "Financing is provided by an independent third-party lender. Action Renovations LLC is not a lender and does not arrange or guarantee loans. We only provide a link to HFS Financial, an independent third party. You deal directly with the lender, and any approved loan funds go directly to you. All terms, rates, and approval are subject to the lender's credit approval. The lender advertises financing of up to 120% of project cost for qualified applicants. Not all applicants will qualify.";
+
 const steps = [
   { title: 'Scan or click to inquire', body: 'Starting an inquiry takes about a minute.' },
   {
@@ -20,7 +24,7 @@ const steps = [
   },
   {
     title: 'Funds go straight to you',
-    body: 'Once fully approved, the full loan amount funds directly to your checking account — simple for you and for us.',
+    body: 'If the lender fully approves your loan, the lender sends the loan funds directly to you. You deal directly with the lender.',
   },
 ];
 
@@ -30,13 +34,13 @@ const benefits = [
   'No home equity or appraisal required',
   'Industry-leading terms',
   'Finance any home improvement',
-  'Finance up to 120% of your project cost',
+  "The lender advertises financing of up to 120% of project cost, subject to the lender's credit approval",
 ];
 ---
 
 <Layout
   title="Financing Options | Action Renovations LLC | Morris County, NJ"
-  description="Action Renovations LLC now offers home improvement financing through HFS Financial — a soft credit inquiry, no home equity or appraisal required, and up to 120% project financing available."
+  description="Explore independent third-party financing through HFS Financial. The lender advertises financing of up to 120% of project cost. Action Renovations LLC is not a lender and does not arrange or guarantee loans. All terms, rates, and approval are subject to the lender's credit approval."
 >
   <section class="relative py-20 sm:py-28 overflow-hidden bg-ink">
     <img src="/images/hero-banner.jpg" alt="" class="absolute inset-0 h-full w-full object-cover opacity-25" />
@@ -44,16 +48,17 @@ const benefits = [
     <div class="absolute inset-0 bg-gradient-to-b from-ink/40 via-ink/80 to-ink"></div>
     <div class="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
       <div class="inline-flex items-center gap-3 rounded-xl bg-white px-5 py-3 shadow-lg mb-8">
-        <span class="text-xs font-semibold uppercase tracking-wide text-ink/50">Financing powered by</span>
+        <span class="text-xs font-semibold uppercase tracking-wide text-ink/50">Financing through HFS Financial</span>
         <img src="/images/financing/hfs-logo.webp" alt="HFS Financial — Home Improvement Loans" class="h-8 w-auto" />
       </div>
       <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-white leading-tight mb-6">
-        You Dream It. We Finance It.
+        Third-Party Financing for Your Renovation
       </h1>
       <p class="text-white/80 text-lg leading-relaxed max-w-2xl mx-auto mb-10">
-        We now offer home improvement financing options through HFS Financial. Explore potential financing with a
-        soft credit inquiry &mdash; no home equity or appraisal required &mdash; and qualified customers may be
-        eligible to finance up to <strong class="text-gold-300">120%</strong> of their renovation project.
+        Action Renovations LLC provides a link for customers who want to explore home improvement financing through
+        HFS Financial, an independent third party. Financing is provided by an independent third-party lender. The
+        lender advertises an initial soft credit inquiry with no home equity or appraisal required, and financing of
+        up to <strong class="text-gold-300">120%</strong> of project cost for qualified customers.
       </p>
       <div class="flex flex-wrap items-center justify-center gap-4">
         <a
@@ -62,7 +67,7 @@ const benefits = [
           rel="noopener noreferrer"
           class="inline-flex items-center rounded-md bg-gold-400 px-8 py-4 text-sm font-bold uppercase tracking-wide text-ink shadow-lg hover:bg-gold-300 transition-colors"
         >
-          Check Your Rate &mdash; No Impact on Credit
+          Check Your Financing Options Through HFS Financial
         </a>
         <a
           href={flyerUrl}
@@ -73,6 +78,7 @@ const benefits = [
           Download Flyer (PDF)
         </a>
       </div>
+      <p class="mt-8 text-sm text-white/70 leading-relaxed max-w-2xl mx-auto">{disclosure}</p>
     </div>
   </section>
 
@@ -81,6 +87,11 @@ const benefits = [
       <div class="text-center mb-14 max-w-2xl mx-auto">
         <p class="text-gold-600 font-semibold uppercase tracking-widest text-sm mb-3">Why HFS Financial</p>
         <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink">Financing Built for Home Improvement</h2>
+        <p class="mt-4 text-sm text-ink/60 leading-relaxed">
+          The following describes the financing offered through HFS Financial. Action Renovations LLC is not a lender
+          and does not arrange or guarantee loans. All terms, rates, and approval are subject to the lender's credit
+          approval.
+        </p>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {benefits.map((benefit) => (
@@ -116,13 +127,14 @@ const benefits = [
       <div class="mt-14 rounded-2xl bg-ink p-8 sm:p-10">
         <p class="text-gold-300 font-semibold uppercase tracking-widest text-xs mb-3">Example</p>
         <p class="text-white text-lg leading-relaxed">
-          Fund up to <strong class="text-gold-300">120%</strong> of your total project cost. These additional funds
-          can be used for any changes you'd like to make during construction.
+          The lender advertises financing of up to <strong class="text-gold-300">120%</strong> of your total project
+          cost, subject to the lender's credit approval.
         </p>
         <p class="text-white/70 mt-4">
-          If your total project cost is <strong class="text-white">$100,000</strong>, with HFS you could finance up
-          to <strong class="text-white">$120,000</strong> &mdash; a total maximum loan amount 120% of your project
-          cost.
+          Example, based on the financing advertised through HFS Financial: if your total project cost is
+          <strong class="text-white">$100,000</strong>, the lender may approve up to
+          <strong class="text-white">$120,000</strong>, which is 120% of the project cost. This example is not an offer
+          or a guarantee. Action Renovations LLC is not a lender and does not arrange or guarantee loans.
         </p>
       </div>
     </div>
@@ -132,7 +144,8 @@ const benefits = [
     <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-center">
       <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink mb-4">Have a Project in Mind?</h2>
       <p class="text-ink/60 mb-8">
-        We'd be happy to talk through your project and how financing could work for it.
+        We'd be happy to talk through your project. For questions about financing, please contact HFS Financial
+        through the link on this page. Action Renovations LLC is not a lender and does not arrange or guarantee loans.
       </p>
       <div class="flex flex-wrap items-center justify-center gap-4">
         <a href="/contact" class="inline-flex items-center rounded-md bg-gold-400 px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-ink shadow hover:bg-gold-300 transition-colors">
@@ -147,6 +160,7 @@ const benefits = [
 
   <section class="bg-gray-50 border-t border-black/5">
     <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-8">
+      <p class="text-sm text-ink/70 leading-relaxed mb-4">{disclosure}</p>
       <p class="text-xs text-ink/40 leading-relaxed">
         HFS Financial is not a lender or a broker. The information you provide to HFS Financial is not an
         application for a loan from HFS Financial. HFS Financial does not endorse, warrant or guarantee service or
