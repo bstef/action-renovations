@@ -22,10 +22,8 @@ const businessSchema = {
   logo: new URL('/images/brand/logo-dark.png', Astro.site).href,
   address: {
     '@type': 'PostalAddress',
-    streetAddress: companyInfo.address.street,
     addressLocality: companyInfo.address.city,
     addressRegion: companyInfo.address.state,
-    postalCode: companyInfo.address.zip,
     addressCountry: 'US',
   },
   areaServed: serviceAreas,
