@@ -11,17 +11,23 @@ interface Props {
   description: string;
   /** Keep the page out of search results. */
   noindex?: boolean;
+  /** Picture shown when the page is shared, as a path under public/. */
+  image?: string;
+  /** Extra schema.org items for this page, added beside the business details. */
+  schema?: object[];
 }
-const { title, description, noindex = false } = Astro.props;
-const ogImage = new URL('/images/hero-banner.jpg', Astro.site).href;
+const { title, description, noindex = false, image = '/images/hero-banner.jpg', schema = [] } = Astro.props;
+const homeUrl = new URL('/', Astro.site).href;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(image, Astro.site).href;
 const businessSchema = {
-  '@context': 'https://schema.org',
   '@type': 'HomeAndConstructionBusiness',
+  '@id': `${homeUrl}#business`,
   name: companyInfo.name,
-  url: new URL('/', Astro.site).href,
+  url: homeUrl,
   telephone: companyInfo.phoneHref.replace('tel:', ''),
   email: companyInfo.email,
-  image: ogImage,
+  image: new URL('/images/hero-banner.jpg', Astro.site).href,
   logo: new URL('/images/brand/logo-dark.png', Astro.site).href,
   address: {
     '@type': 'PostalAddress',
@@ -32,6 +38,10 @@ const businessSchema = {
   areaServed: serviceAreas,
   sameAs: socialLinks.map((link) => link.url),
 };
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [businessSchema, { '@type': 'WebSite', '@id': `${homeUrl}#website`, name: 'Action Renovations', url: homeUrl }, ...schema],
+};
 ---
 
 <!doctype html>
@@ -39,18 +49,22 @@ const businessSchema = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" href="/images/brand/logo-dark.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/images/brand/icon-192.png" />
+    <link rel="apple-touch-icon" href="/images/brand/icon-192.png" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="canonical" href={canonicalUrl} />
 
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content="Action Renovations" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:image" content={ogImage} />
 
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(businessSchema)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

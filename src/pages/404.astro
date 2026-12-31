@@ -1,5 +1,4 @@
 ---
-export const prerender = true;
 import Layout from '../layouts/Layout.astro';
 import { companyInfo, services } from '../data/services';
 
@@ -61,17 +60,17 @@ const rooms = [...services].sort(
         ))}
       </nav>
 
-      <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+      <div class="mt-10 flex flex-wrap items-center gap-4">
         <a
           href="/"
-          class="inline-flex items-center rounded-md bg-ink px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-white shadow hover:bg-ink-light transition-colors"
+          class="inline-flex w-full items-center justify-center rounded-md px-7 py-3.5 text-sm font-bold uppercase tracking-wide shadow transition-colors sm:w-auto bg-ink text-white hover:bg-ink-light"
         >
           Back to Home
         </a>
-        <a href="/contact/" class="font-semibold text-ink underline underline-offset-4 hover:text-gold-800">
+        <a href="/contact/" class="inline-flex w-full items-center justify-center rounded-md px-7 py-3.5 text-sm font-bold uppercase tracking-wide shadow transition-colors sm:w-auto bg-gold-400 text-ink hover:bg-gold-300">
           Get a Free Quote
         </a>
-        <a href={companyInfo.phoneHref} class="font-semibold text-ink underline underline-offset-4 hover:text-gold-800">
+        <a href={companyInfo.phoneHref} class="sm:ml-4 font-semibold text-ink underline underline-offset-4 hover:text-gold-800">
           Call {companyInfo.phone}
         </a>
       </div>

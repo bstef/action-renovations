@@ -48,7 +48,7 @@ sequenceDiagram
 | Visitor does | What happens | Counted in Analytics as |
 | --- | --- | --- |
 | Clicks **Book Online** | Housecall Pro's booking window opens over the page | `book_online_click` (the click, not a finished booking) |
-| Opens the **chat bubble** | The conversation lands in Housecall Pro's inbox | Not counted |
+| Opens the **chat bubble** | The conversation lands in Housecall Pro's inbox | `chat_open` (opening the panel, not starting a chat) |
 | Taps the **phone number** | Their phone starts the call | `phone_click` |
 | Clicks **Customer Login** | Housecall Pro's customer portal opens in a new tab | Not counted |
 

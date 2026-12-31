@@ -9,11 +9,13 @@ Versions are the ones installed on 2026-12-31; `package-lock.json` is always the
 
 | Tool | Version | What it does here | Where |
 | --- | --- | --- | --- |
-| [Astro](https://astro.build) | 5.18 | Turns the page files into finished HTML | `src/pages/`, `astro.config.mjs` |
-| [Tailwind CSS](https://tailwindcss.com) | 3.4 | Styling, including the brand colors and fonts | `tailwind.config.mjs` |
-| [TypeScript](https://www.typescriptlang.org) | 5.9 | Describes the shape of the site's data (editor help; the build does not type-check) | `src/data/services.ts` |
-| [@astrojs/cloudflare](https://docs.astro.build/en/guides/integrations-guide/cloudflare/) | 12.6 | Packages the site for Cloudflare | `astro.config.mjs` |
-| [Wrangler](https://developers.cloudflare.com/workers/wrangler/) | 3.114 | Local preview of the built site, and manual deploys | `wrangler.toml` |
+| [Astro](https://astro.build) | 7.5 | Turns the page files into finished HTML | `src/pages/`, `astro.config.mjs` |
+| [Tailwind CSS](https://tailwindcss.com) | 3.4 | Styling, including the brand colors and fonts | `tailwind.config.mjs`, `postcss.config.mjs` |
+| [TypeScript](https://www.typescriptlang.org) | 6.0 | Checks the code for mistakes with `npm run check` | `tsconfig.json` |
+| [Wrangler](https://developers.cloudflare.com/workers/wrangler/) | 4 | Local preview of the built site, and manual deploys (run with `npx`, not installed) | `wrangler.toml` |
+
+`overrides` in `package.json` holds two packages at patched versions (`domutils`, `css-what`). Remove them once
+`npm audit` is clean without them.
 
 There is no database, CMS or JavaScript framework. Interactive parts are small scripts inside the component that
 needs them.

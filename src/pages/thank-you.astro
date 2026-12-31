@@ -1,5 +1,4 @@
 ---
-export const prerender = true;
 import Layout from '../layouts/Layout.astro';
 import { companyInfo } from '../data/services';
 
@@ -31,14 +30,14 @@ import { companyInfo } from '../data/services';
         <a href={companyInfo.phoneHref} class="font-semibold text-ink underline underline-offset-4 hover:text-gold-800">{companyInfo.phone}</a>.
       </p>
 
-      <div class="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
         <a
           href="/our-work/"
-          class="inline-flex items-center rounded-md bg-ink px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-white shadow hover:bg-ink-light transition-colors"
+          class="inline-flex w-full items-center justify-center rounded-md px-7 py-3.5 text-sm font-bold uppercase tracking-wide shadow transition-colors sm:w-auto bg-gold-400 text-ink hover:bg-gold-300"
         >
           Browse Our Services Gallery
         </a>
-        <a href="/" class="font-semibold text-ink underline underline-offset-4 hover:text-gold-800">Back to Home</a>
+        <a href="/" class="inline-flex w-full items-center justify-center rounded-md px-7 py-3.5 text-sm font-bold uppercase tracking-wide shadow transition-colors sm:w-auto bg-ink text-white hover:bg-ink-light">Back to Home</a>
       </div>
 
       <p class="mt-14 flex items-center justify-center gap-2 text-sm text-ink/70">

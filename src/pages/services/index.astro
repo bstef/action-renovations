@@ -1,5 +1,4 @@
 ---
-export const prerender = true;
 import Layout from '../../layouts/Layout.astro';
 import ServiceCard from '../../components/ServiceCard.astro';
 import ContactStrip from '../../components/ContactStrip.astro';
@@ -7,11 +6,11 @@ import { services } from '../../data/services';
 ---
 
 <Layout
-  title="Our Services | Action Renovations LLC | Morris County, NJ"
-  description="From kitchen overhauls to roofing, explore the full range of renovation services from Action Renovations LLC in Morris County, NJ."
+  title="Renovation Services in Morris County, NJ | Action Renovations"
+  description="Kitchen and bathroom remodeling, tile, carpet, painting, driveways, patios, decks and roofing in Morris and northern Somerset County, NJ."
 >
   <section class="relative h-72 flex items-center overflow-hidden">
-    <img data-photo-source="Pexels stock photo" src="/images/services/kitchen.jpg" alt="Renovation services" class="absolute inset-0 h-full w-full object-cover" />
+    <img data-photo-source="Pexels stock photo" fetchpriority="high" src="/images/services/kitchen.jpg" alt="Renovation services" class="absolute inset-0 h-full w-full object-cover" />
     <div class="absolute inset-0 bg-black/60"></div>
     <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-white">Our Services</h1>

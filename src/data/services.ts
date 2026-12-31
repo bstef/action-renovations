@@ -1,6 +1,10 @@
 export interface Service {
   slug: string;
   name: string;
+  /** What people type into Google; used in the page title and under the heading. */
+  searchName: string;
+  /** Search result description, up to about 155 characters. */
+  metaDescription: string;
   shortDescription: string;
   longDescription: string;
   image: string;
@@ -11,6 +15,9 @@ export const services: Service[] = [
   {
     slug: 'kitchen-overhauls',
     name: 'Kitchen Overhauls',
+    searchName: 'Kitchen Remodeling',
+    metaDescription:
+      'Kitchen remodeling in Morris and northern Somerset County, NJ: custom cabinets, countertops, islands, backsplashes, tile and lighting. Get a free quote.',
     shortDescription:
       'Transform your kitchen with a comprehensive overhaul — custom cabinet installations, elegant backsplash design, and premium tile work.',
     longDescription:
@@ -21,6 +28,9 @@ export const services: Service[] = [
   {
     slug: 'bathroom-makeovers',
     name: 'Bathroom Makeovers',
+    searchName: 'Bathroom Remodeling',
+    metaDescription:
+      'Bathroom remodeling in Morris and northern Somerset County, NJ: new layouts, modern fixtures, tile, vanities and storage. Get a free quote.',
     shortDescription:
       'Revitalize your space with a comprehensive bathroom makeover — new layouts, modern fixtures, and premium flooring.',
     longDescription:
@@ -31,6 +41,9 @@ export const services: Service[] = [
   {
     slug: 'tile-flooring',
     name: 'Tile Flooring',
+    searchName: 'Tile Installation',
+    metaDescription:
+      'Tile floor installation for kitchens, bathrooms and entryways in Morris and northern Somerset County, NJ. Wide material selection. Get a free quote.',
     shortDescription:
       'Elevate your space with expert tile flooring across kitchens, bathrooms, entryways, and living areas.',
     longDescription:
@@ -41,6 +54,9 @@ export const services: Service[] = [
   {
     slug: 'carpeting',
     name: 'Carpeting',
+    searchName: 'Carpet Installation',
+    metaDescription:
+      'Carpet selection and installation for bedrooms, family rooms and more in Morris and northern Somerset County, NJ. Get a free quote.',
     shortDescription:
       'A comprehensive selection of premium carpets in various textures and fibers, expertly installed for comfort and style.',
     longDescription:
@@ -51,6 +67,9 @@ export const services: Service[] = [
   {
     slug: 'painting-and-finishing',
     name: 'Painting and Finishing',
+    searchName: 'Interior Painting',
+    metaDescription:
+      'Interior and trim painting, sheetrock installation and custom carpentry finishes in Morris and northern Somerset County, NJ. Get a free quote.',
     shortDescription:
       'Flawless interior painting, precision sheetrock installation, and custom carpentry finishes.',
     longDescription:
@@ -61,6 +80,9 @@ export const services: Service[] = [
   {
     slug: 'electrical-services',
     name: 'Electrical Services',
+    searchName: 'Electrical Services',
+    metaDescription:
+      'Rewiring, lighting and smart home upgrades in Morris County, NJ. Electrical work is performed by licensed NJ electrical subcontractors.',
     shortDescription:
       'Electrical work performed by licensed NJ electrical subcontractors — from essential upgrades and smart home integration to complete rewiring and lighting design.',
     longDescription:
@@ -71,6 +93,9 @@ export const services: Service[] = [
   {
     slug: 'plumbing-services',
     name: 'Plumbing Services',
+    searchName: 'Plumbing Services',
+    metaDescription:
+      'Fixtures, pipe repair and water heater replacement in Morris County, NJ. Plumbing work is performed by licensed NJ plumbing subcontractors.',
     shortDescription:
       'Plumbing work performed by licensed NJ plumbing subcontractors — fixture installations, pipe repairs, water heater replacements, and full bathroom plumbing.',
     longDescription:
@@ -81,6 +106,9 @@ export const services: Service[] = [
   {
     slug: 'driveways-and-walkways',
     name: 'Driveways, Patios & Decks',
+    searchName: 'Driveways, Patios & Decks',
+    metaDescription:
+      'Concrete and paver driveways, brick walkways, patios and custom decks in Morris and northern Somerset County, NJ. Get a free quote.',
     shortDescription:
       'Driveways and walkways in quality concrete, premium pavers, and elegant brickwork — plus custom patios and decks.',
     longDescription:
@@ -91,6 +119,9 @@ export const services: Service[] = [
   {
     slug: 'roofing',
     name: 'Roofing',
+    searchName: 'Roofing & Roof Repair',
+    metaDescription:
+      'Roof installation, leak repair, storm damage response and maintenance in Morris and northern Somerset County, NJ. Get a free quote.',
     shortDescription:
       'New installations, expert repairs, and routine maintenance to keep your roof durable and reliable.',
     longDescription:

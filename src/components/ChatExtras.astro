@@ -1,6 +1,6 @@
 ---
-// The quote form is already the main thing on these pages, so the invitation stays off them.
-const showInvite = !['/contact', '/thank-you'].includes(Astro.url.pathname.replace(/\/$/, ''));
+// Off on pages with the quote form, which it would cover, and on the thank-you page.
+const showInvite = !/^\/(contact|thank-you|services\/.+)\/?$/.test(Astro.url.pathname);
 ---
 
 {/*
@@ -82,6 +82,7 @@ const showInvite = !['/contact', '/thank-you'].includes(Astro.url.pathname.repla
     open = data.open === true;
     document.documentElement.classList.toggle('chat-open', open);
     if (open) {
+      if (!opened) window.gtag?.('event', 'chat_open');
       opened = true;
       dismiss();
     }

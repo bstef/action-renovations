@@ -1,5 +1,4 @@
 ---
-export const prerender = true;
 import Layout from '../layouts/Layout.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import ContactStrip from '../components/ContactStrip.astro';
@@ -15,15 +14,15 @@ const stats = [
 ---
 
 <Layout
-  title="Action Renovations LLC | Home Renovations in Morris County, NJ"
-  description="Home renovations in Morris & Somerset Counties, NJ. Electrical and plumbing work is performed by licensed NJ electrical and plumbing subcontractors."
+  title="Home Renovations in Morris County, NJ | Action Renovations"
+  description="Kitchens, bathrooms, flooring, roofing, decks and more in Morris and northern Somerset County, NJ. NJ HIC registered and insured. Request a free quote."
 >
   <section class="relative h-[600px] sm:h-[680px] flex items-center overflow-hidden">
-    <img data-photo-source="Pexels stock photo" src="/images/hero-banner.jpg" alt="Renovated kitchen" class="absolute inset-0 h-full w-full object-cover" />
+    <img data-photo-source="Pexels stock photo" fetchpriority="high" src="/images/hero-banner.jpg" alt="Renovated kitchen" class="absolute inset-0 h-full w-full object-cover" />
     <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/10"></div>
     <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full">
       <p class="text-gold-300 font-semibold uppercase tracking-widest text-sm mb-4">
-        Proudly Serving {companyInfo.serviceRegion}
+        Home Renovations in {companyInfo.serviceRegion}
       </p>
       <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white max-w-2xl leading-tight">
         Transform Your Space, Elevate Your Value

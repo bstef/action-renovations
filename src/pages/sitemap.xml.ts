@@ -1,8 +1,6 @@
 import type { APIRoute } from 'astro';
 import { services } from '../data/services';
 
-export const prerender = true;
-
 // Add new public pages here.
 const paths = [
   '/',

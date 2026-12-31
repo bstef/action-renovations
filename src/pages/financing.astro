@@ -1,5 +1,4 @@
 ---
-export const prerender = true;
 import Layout from '../layouts/Layout.astro';
 import ContactStrip from '../components/ContactStrip.astro';
 import { companyInfo } from '../data/services';
@@ -35,11 +34,11 @@ const benefits = [
 ---
 
 <Layout
-  title="Financing Options | Action Renovations LLC | Morris County, NJ"
-  description="Explore third-party financing through HFS Financial, subject to credit approval and lender terms. Action Renovations LLC is not a lender and does not arrange or guarantee loans."
+  title="Home Improvement Financing Options | Action Renovations, NJ"
+  description="Explore third-party financing through HFS Financial, subject to credit approval. Action Renovations LLC is not a lender and does not arrange loans."
 >
   <section class="relative py-20 sm:py-28 overflow-hidden bg-ink">
-    <img data-photo-source="Pexels stock photo" src="/images/hero-banner.jpg" alt="" class="absolute inset-0 h-full w-full object-cover opacity-25" />
+    <img data-photo-source="Pexels stock photo" fetchpriority="high" src="/images/hero-banner.jpg" alt="" class="absolute inset-0 h-full w-full object-cover opacity-25" />
     <div class="absolute inset-0 bg-gradient-to-b from-ink/40 via-ink/80 to-ink"></div>
     <div class="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
       <div class="inline-flex items-center gap-3 rounded-xl bg-white px-5 py-3 shadow-lg mb-8">

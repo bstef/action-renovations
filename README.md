@@ -20,9 +20,9 @@ Housecall Pro through its embedded Lead Form.
 
 ## Stack
 
-Astro 5 + Tailwind CSS 3, hosted on Cloudflare Pages, with Housecall Pro handling quote requests, booking,
-chat, reviews and customer login. Pages are prerendered to static HTML (`export const prerender = true` in each
-page); the site has no server code of its own. Versions and the full
+Astro 7 + Tailwind CSS 3, hosted on Cloudflare Pages, with Housecall Pro handling quote requests, booking,
+chat, reviews and customer login. Every page is built to static HTML; the site has no server code of its own
+and needs no Cloudflare adapter. Versions and the full
 list of services are in [docs/tech-stack.md](docs/tech-stack.md).
 
 ## Pages
@@ -76,14 +76,16 @@ npm run dev
 No secrets or environment settings are needed. The quote form on a local copy
 is the real one: submitting it creates a real lead in Housecall Pro.
 
-> **Note:** This repo currently lives under an iCloud Drive path
-> (`.../Mobile Documents/com~apple~CloudDocs/...`), which contains spaces. A bug in Astro 5's
-> internal route-scanner file-path matching means **static prerendering silently fails when the
-> project path contains spaces** — every page gets built as a dynamic SSR route instead of a
-> static file. This does not affect production (Cloudflare's build environment checks out the
-> repo to a clean path), but if you build locally from this iCloud path and get 0 `.html` files
-> in `dist/`, that's why. Workaround: build from a path with no spaces (e.g. `~/action-renovations`
-> or `/tmp/some-path`, synced with `rsync`) or symlink around it.
+Before pushing, run:
+
+```bash
+npm run check
+npm run build
+npm run preview
+```
+
+`check` finds type mistakes, `build` writes the finished pages to `dist/`, and `preview` serves them the way
+Cloudflare does. Node 22.23.4 or newer is needed; Cloudflare reads the version from `.node-version`.
 
 ## Lead pipeline
 
@@ -168,6 +170,18 @@ Booking config (token, org name, and the fallback booking-page URL) lives in `co
    right away, so if it ran early it crashed, Book Online did nothing, and the quote form couldn't redirect to
    `/thank-you/`.
 
+## Search listings (SEO)
+
+- **Titles and descriptions** are the `title` and `description` on each page's `<Layout>`. Keep titles near 60
+  characters and descriptions under about 155, with the service and "Morris County, NJ" first.
+- **Service pages** take theirs from `searchName` and `metaDescription` in `src/data/services.ts`. `searchName` is the
+  phrase people type ("Kitchen Remodeling"). Electrical and plumbing descriptions must keep the licensed-subcontractor
+  wording.
+- **Business details for Google** (schema.org) are built in `src/layouts/Layout.astro`; service pages add `Service` and
+  breadcrumb entries. Don't add ratings there: Google doesn't allow a business to mark up its own reviews.
+- **New pages** must be added to `src/pages/sitemap.xml.ts`.
+- The site is verified in Google Search Console through a DNS record; leave the `google-site-verification` record alone.
+
 ## Analytics (Google Analytics 4)
 
 `src/components/Analytics.astro` loads the tag on the real domains only (actionrenovations.net and
@@ -179,6 +193,7 @@ in `src/data/services.ts`; the account belongs to the Action Renovations Google 
 | `generate_lead` | A quote request is sent and Housecall Pro redirects to `/thank-you/` |
 | `phone_click` | A phone number link is tapped |
 | `book_online_click` | A "Book Online" button is clicked (not whether the booking was finished) |
+| `chat_open` | The chat panel is opened, once per page (not whether a chat was started) |
 
 Ad blockers and some home networks (such as eero's ad blocking) stop Analytics loading, so visits from those aren't
 counted. Check Realtime from a phone on mobile data.
@@ -191,7 +206,8 @@ The panel's "Hello, How can we help?" and its form are fixed by Housecall Pro; o
 `src/components/ChatExtras.astro` adds two things around it:
 
 - **An invitation beside the bubble** ("Planning a renovation?"), 4 seconds after the chat loads. Clicking it opens the
-  chat. Once closed or used, it stays away for the rest of the visit. It isn't shown on the contact and thank-you pages.
+  chat. Once closed or used, it stays away for the rest of the visit. It isn't shown on the contact, service and
+  thank-you pages, where it would cover the quote form or have nothing to add.
 - **Terms and Privacy Policy links** in a strip under the open panel.
 
 Both rely on `toggleChat` messages that Housecall Pro doesn't document. If those change, the invitation and the strip
@@ -299,15 +315,15 @@ Settings → Builds):
 > The build command was blank for a while, so every Git build failed with `Output directory "dist"
 > not found` and pushes silently didn't deploy (production kept serving the last good build). If
 > pushes stop showing up live, check the deployment list for failures first:
-> `npx wrangler pages deployment list --project-name=action-renovations`.
+> `npx wrangler@4 pages deployment list --project-name=action-renovations`.
 
 The build needs no secrets. The CARTO key is in source (see "Service area map").
 
 **Manual deploy (fallback):** direct upload with Wrangler still works if you need to ship without
-pushing — build from a path without spaces (see the iCloud note under "Local development"), then:
+pushing. Run `npm run build` first, then:
 
 ```bash
-npx wrangler pages deploy ./dist --project-name=action-renovations --branch=main
+npx wrangler@4 pages deploy ./dist --project-name=action-renovations --branch=main
 ```
 
 ### Domains

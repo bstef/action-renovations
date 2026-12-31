@@ -1,5 +1,4 @@
 ---
-export const prerender = true;
 import Layout from '../layouts/Layout.astro';
 import ContactStrip from '../components/ContactStrip.astro';
 import { companyInfo, socialLinks } from '../data/services';
@@ -8,11 +7,11 @@ const google = socialLinks.find((link) => link.name === 'Google');
 ---
 
 <Layout
-  title="Customer Reviews | Action Renovations LLC | Morris County, NJ"
-  description="Read verified customer reviews for Action Renovations LLC, serving Morris and Northern Somerset County, NJ."
+  title="Customer Reviews | Action Renovations, Morris County, NJ"
+  description="Read reviews from homeowners who have worked with Action Renovations LLC in Morris and northern Somerset County, NJ."
 >
   <section class="relative h-72 flex items-center overflow-hidden">
-    <img data-photo-source="Pexels stock photo" src="/images/hero-banner.jpg" alt="Customer reviews" class="absolute inset-0 h-full w-full object-cover" />
+    <img data-photo-source="Pexels stock photo" fetchpriority="high" src="/images/hero-banner.jpg" alt="Customer reviews" class="absolute inset-0 h-full w-full object-cover" />
     <div class="absolute inset-0 bg-black/60"></div>
     <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-white">Customer Reviews</h1>
