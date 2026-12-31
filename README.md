@@ -12,6 +12,7 @@ Housecall Pro through its embedded Lead Form.
 
 | Read this | For |
 | --- | --- |
+| [Visual guide](https://bstef.com/action-renovations/) | A one-page overview of the journeys, stack and design. Source: `docs/index.html`, served by GitHub Pages from `docs/` on `main`. |
 | [Tech stack](docs/tech-stack.md) | Every tool and outside service, what it does, and where it is set up. |
 | [How it works](docs/how-it-works.md) | Diagrams: how pages, quote requests, bookings, analytics and publishing flow. |
 | [Design system](docs/design-system.md) | Colors, type, buttons, cards, page layout and wording rules. |

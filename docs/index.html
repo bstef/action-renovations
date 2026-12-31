@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Website tech and design guide</title>
+<meta name="description" content="How the Action Renovations website works: customer journeys, tech stack and design system.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="https://actionrenovations.net/images/brand/logo-dark.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--ink:light-dark(#141414,#f6f1e6);--soft:light-dark(#fdf8ec,#1f1d18);--mute:light-dark(#55524b,#bdb6a6);--line:light-dark(#e6dcc4,#3a352a);--link:light-dark(#935816,#eec25c);--gold:#e8ac37}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Poppins,Inter,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}h2{font-size:clamp(26px,3.4vw,36px);font-weight:700}h3{font-size:19px;font-weight:700;line-height:1.25}
+p{margin:0;max-width:66ch}a{color:var(--link)}code{font-size:.88em;overflow-wrap:anywhere}
+.band{padding:clamp(40px,6vw,76px) max(5vw,16px)}.in{max-width:1180px;margin:auto}.band h2+p{margin-top:12px;color:var(--mute)}
+.soft{background:var(--soft)}
+.hero{background:#141414;color:#fff;padding-top:28px}.hero img{height:46px;display:block}.hero h1{margin-top:clamp(28px,4vw,48px);max-width:17ch}.hero .lead{margin-top:14px;color:#d6d0c2;font-size:17px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.tabs button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid #57513f;background:none;color:#fff;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#141414}
+button:focus-visible,a:focus-visible{outline:3px solid #eec25c;outline-offset:3px}
+#flow{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:26px}
+#flow li{position:relative;background:#fff;color:#141414;border-radius:10px;padding:18px;min-height:172px}
+#flow li.key{background:var(--gold)}
+#flow small{display:block;font-size:13px;font-weight:600;color:#6b4310}#flow .key small{color:#141414}
+#flow b{display:block;font:700 18px/1.2 Poppins,sans-serif;margin:6px 0 8px}#flow span{font-size:14.5px;line-height:1.45;display:block}
+#flow li+li::before{content:"";position:absolute;left:-20px;top:50%;width:14px;height:14px;margin-top:-7px;background:var(--gold);clip-path:polygon(0 0,100% 50%,0 100%)}
+#note{margin-top:20px;color:#d6d0c2;min-height:3.2em}
+.stack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,52px);margin-top:32px}
+dl{margin:14px 0 0}dt{font-weight:700;padding-top:12px;border-top:1px solid var(--line)}dd{margin:2px 0 12px;color:var(--mute);font-size:15px}
+.sw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:30px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.sw div{padding:78px 14px 14px;font-size:14px;line-height:1.4}.sw b{display:block}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,64px);margin-top:36px}
+.pop{font:800 clamp(34px,5vw,54px)/1.05 Poppins,sans-serif;margin:10px 0}.int{font-size:19px;margin:10px 0;color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:16px 0 14px}
+.btn{font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.025em;padding:14px 26px;border-radius:6px;background:var(--gold);color:#141414}.btn.d{background:#141414;color:#fff;box-shadow:0 0 0 1px var(--line)}.lnk{font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.mute{color:var(--mute);font-size:15px}ul.r{margin:14px 0 0;padding-left:20px}ul.r li{margin-bottom:8px}
+table{width:100%;border-collapse:collapse;margin-top:26px}th,td{text-align:left;vertical-align:top;padding:13px 16px 13px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--mute)}td:first-child{font-weight:600}
+.foot{background:var(--gold);color:#141414}.foot a{color:#141414;font-weight:600}
+@media(max-width:860px){#flow{grid-auto-flow:row;grid-auto-columns:auto;gap:22px}#flow li{min-height:0}#flow li+li::before{left:50%;top:-18px;margin:0 0 0 -7px;clip-path:polygon(0 0,100% 0,50% 100%)}.stack,.two{grid-template-columns:minmax(0,1fr)}.sw{grid-template-columns:repeat(3,minmax(0,1fr))}.sw div{padding-top:44px}}
+@media(max-width:560px){thead{display:none}tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}td{display:block;border:0;padding:2px 0}}
+</style></head><body>
+<header class="band hero"><div class="in">
+<img src="logo-white.png" alt="Action Renovations">
+<h1>How our website works</h1>
+<p class="lead">The website brings people in. Housecall Pro takes it from there. Pick a journey to follow it step by step.</p>
+<div class="tabs" id="tabs" role="group" aria-label="Choose a journey"></div>
+<ol id="flow" aria-live="polite"></ol><p id="note"></p>
+</div></header>
+
+<section class="band"><div class="in"><h2>Tech stack</h2>
+<p>A fast, simple site: finished pages, no database, and no customer details stored on it.</p>
+<div class="stack" id="stack"></div></div></section>
+
+<section class="band soft"><div class="in"><h2>Design system</h2>
+<p>Black, white and gold, bold headings, large photos, and one clear next step.</p>
+<div class="sw" id="sw"></div>
+<div class="two">
+<div><h3>Poppins for headings</h3><p class="pop">Transform Your Space</p><h3>Inter for everything else</h3><p class="int">Tell us about your project and we'll follow up shortly.</p></div>
+<div><h3>Buttons</h3><div class="btns"><span class="btn">Get a Free Quote</span><span class="btn d">Back to Home</span><span class="lnk">Book Online</span></div>
+<p class="mute">Gold is the main action, black is for quieter pages, and underlined links are alternatives. Use one main button per section.</p>
+<h3 style="margin-top:26px">Wording that matters</h3><ul class="r"><li>Say "NJ HIC Registered", never "licensed".</li><li>Electrical and plumbing work is done by licensed NJ subcontractors.</li><li>Action Renovations is not a lender.</li><li>Don't present stock photos as our own projects.</li></ul></div>
+</div></div></section>
+
+<section class="band"><div class="in"><h2>Where to change things</h2>
+<p>Most business details live in one file, so a single edit updates every page.</p>
+<table><thead><tr><th>To change</th><th>Go to</th><th>What updates</th></tr></thead><tbody id="edit"></tbody></table></div></section>
+
+<section class="band foot" style="padding-block:28px"><div class="in"><p>Checked against the code and live site on December 31, 2026. <a href="https://actionrenovations.net">Website</a> · <a href="https://github.com/bstef/action-renovations/tree/main/docs">Full documentation</a></p></div></section>
+<script>{
+const $=i=>document.getElementById(i);
+const J=[
+["Quote request",[["On our website","Opens the form","On the Contact page or any of the nine service pages."],["In Housecall Pro","Fills it in","The form belongs to Housecall Pro and is shown inside our page."],["In Housecall Pro","Becomes a lead","It appears in the Job Inbox and the Pipeline.",1],["In Google Analytics","Gets counted","Only that a request was sent, never who sent it."],["On our website","Sees the thank-you page","With our phone number and a link to the gallery."]],"The fields and the thank-you address are set in Housecall Pro, under Settings → Leads. If that address is cleared, leads still arrive but stop being counted."],
+["Book online",[["On our website","Clicks Book Online","In the top bar and on most pages."],["In Housecall Pro","Sees the booking window","It opens over the page they are on."],["In Housecall Pro","Picks a service and time","The appointment is subject to our confirmation.",1]],"Google Analytics counts the click, not whether the booking was finished."],
+["Chat or call",[["On our website","Opens chat or taps the number","Both are on every page."],["In Housecall Pro","Chat reaches the inbox","The visitor leaves a name and phone number."],["Our team","Follows up","Replies come from Housecall Pro.",1]],"Phone taps are counted in Google Analytics. Chats are not."],
+["Publish a change",[["On a computer","Edits the code","Then checks it on a preview."],["In GitHub","Pushes to main","This is the step that publishes."],["In Cloudflare","Builds the site","Every page is turned into a finished file."],["On our website","Goes live","On actionrenovations.net and actionrenos.com.",1]],"If a build fails, the last good version stays up."]];
+const show=n=>{$('flow').innerHTML=J[n][1].map(([w,t,d,k])=>`<li class="${k?'key':''}"><small>${w}</small><b>${t}</b><span>${d}</span></li>`).join('');$('note').textContent=J[n][2];[...$('tabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n))};
+$('tabs').innerHTML=J.map((j,i)=>`<button id="j${i}" type="button">${j[0]}</button>`).join('');
+[...$('tabs').children].forEach((b,i)=>b.addEventListener('click',()=>show(i)));show(0);
+const S={"Built with":[["Astro 5","Turns our page files into finished web pages"],["Tailwind CSS 3","Styling, brand colors and fonts"],["TypeScript","Keeps the business details organized"]],
+"Hosted on":[["GitHub","Stores the code and its history"],["Cloudflare Pages","Builds the site and serves it on both domains"],["Cloudflare DNS","Points our domain names at the site"]],
+"Connected to":[["Housecall Pro","Quote form, booking, chat, reviews and customer login"],["Google Analytics 4","Visits, quote requests, phone taps and booking clicks"],["Leaflet and CARTO","The service area map"],["Facebook and Instagram","Feeds on the Follow Us page"],["HFS Financial","Financing link"]]};
+$('stack').innerHTML=Object.entries(S).map(([h,r])=>`<div><h3>${h}</h3><dl>${r.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></div>`).join('');
+$('sw').innerHTML=[["Ink","#141414","#fff"],["Brand gold","#e8ac37","#141414"],["Light gold","#eec25c","#141414"],["Deep gold","#935816","#fff"],["Cream","#fdf8ec","#141414"],["White","#ffffff","#141414"]].map(([n,c,t])=>`<div style="background:${c};color:${t}"><b>${n}</b>${c}</div>`).join('');
+$('edit').innerHTML=[["Quote form fields or wording","Housecall Pro, Settings → Leads","The form, right away with no publishing"],["Phone, email or registration number","<code>src/data/services.ts</code>","Header, footer, buttons and legal pages"],["A service","<code>src/data/services.ts</code>","Its page, the menus, the footer and the sitemap"],["A town","<code>src/data/services.ts</code>","The map and every town list"],["Privacy Policy or Terms","<code>src/pages/</code>","That page; also update the date in <code>LegalPage.astro</code>"],["Colors or fonts","<code>tailwind.config.mjs</code>","The whole site"]].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+}</script></body></html>
