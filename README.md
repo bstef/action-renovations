@@ -1,8 +1,8 @@
 # Action Renovations LLC — Website
 
 Marketing site for Action Renovations LLC, built with [Astro](https://astro.build) and deployed to
-[Cloudflare Pages](https://pages.cloudflare.com/). Leads submitted on the site are forwarded to
-Housecall Pro via a Zapier webhook.
+[Cloudflare Pages](https://pages.cloudflare.com/). Quote requests go straight to
+Housecall Pro through its embedded Lead Form.
 
 **Live:** [actionrenos.com](https://actionrenos.com) and
 [action-renovations.pages.dev](https://action-renovations.pages.dev). The main
@@ -34,7 +34,8 @@ see "Deploying" below.
 | `/social` | "Follow Us" — Facebook, Instagram, and Google Business Profile cards an embedded Facebook Page Plugin timeline, and an embedded Instagram profile with recent posts side by side on wide screens (both plain iframes, no SDK; a short script asks Facebook for the width available so it is not cut off on phones; the Instagram box resizes to the height the embed reports, and the account has to stay public). Accounts live in `socialLinks` in `src/data/services.ts`. |
 | `/financing` | HFS Financial partnership page (see below). |
 | `/contact` | Contact info, a "prefer to book instantly?" Book Online callout, and the lead form. |
-| `/api/lead` | POST endpoint the lead form submits to; not a page. |
+| `/thank-you` | Shown after a quote request is sent; not indexed or in the sitemap. |
+| `/api/lead` | Old lead endpoint, no longer used by the site (see "Lead pipeline"); not a page. |
 
 ## Navigation
 
@@ -74,40 +75,34 @@ npm run dev
 
 ## Lead pipeline
 
-**Status: live and tested.** All leads — from the website, Facebook/Instagram Lead Ads, and Google
-Ads lead forms — land in Housecall Pro as a **Customer + Lead**. Since the Housecall Pro plan in
-use doesn't include self-serve Public API access (that requires the MAX or XL plan), the
-integration goes through **Zapier's official Housecall Pro app** instead, which authenticates via
-your own HCP login inside Zapier — no API key needed.
+### 1. Website → Housecall Pro Lead Form
 
-### 1. Website → Zapier → Housecall Pro (done)
+The quote form on `/contact` and every service page is Housecall Pro's own
+[Lead Form](https://help.housecallpro.com/en/articles/10028154-lead-form), embedded by
+`src/components/LeadForm.astro` from `companyInfo.leadFormUrl`. Each submission creates a **Lead** in
+Housecall Pro. The form's fields, wording and redirect are edited in Housecall Pro under
+**Settings → Leads**; the redirect must point to `/thank-you/` on the live domain (update it when the
+domain changes), because that redirect is also what triggers the `generate_lead` analytics event.
 
-The website's Zap (Webhooks by Zapier "Catch Hook" → Housecall Pro "Create Lead") is built and
-live. The webhook URL is stored as the `ZAPIER_LEAD_WEBHOOK_URL` secret on the Cloudflare Pages
-project — **not** in this repo. To change it:
+Housecall Pro's embed code comes with a second copy of `script.js`. Leave it out: see the comment in
+`LeadForm.astro`.
 
-```bash
-npx wrangler pages secret put ZAPIER_LEAD_WEBHOOK_URL --project-name=action-renovations
-```
-
-then redeploy (secrets only take effect on the next deployment, not retroactively on existing ones).
-
-The site's `/api/lead` function (`src/pages/api/lead.ts`) validates the form submission
-server-side and POSTs it as JSON to that webhook URL. If `ZAPIER_LEAD_WEBHOOK_URL` isn't set,
-submissions are accepted (so the form doesn't break for visitors) but only logged, not forwarded —
-check the Cloudflare Worker logs if leads seem to be going nowhere.
+**Previous route (no longer used by the site):** `/api/lead` → Zapier ("Webhooks to Housecall Pro") →
+Housecall Pro. Zapier's only Housecall Pro action is **Create Customer**; it can't create Leads. The
+endpoint and Zap can be removed once the Lead Form has proven itself. Creating Leads through Housecall
+Pro's API needs their MAX plan.
 
 ### 2. Facebook / Instagram Lead Ads → Zapier → Housecall Pro (not yet built)
 
 1. New Zap: **Trigger = "Facebook Lead Ads" → "New Lead"** (pick the Page + Form).
    Note: Facebook Lead Ads is a "Premium" Zapier app and may require a paid Zapier plan.
-2. Action = **Housecall Pro → Create Lead**, mapping the ad form's fields the same way as the
+2. Action = **Housecall Pro → Create Customer** (Zapier can't create Leads), mapping the ad form's fields the same way as the
    website Zap, with `source` set to a static value of `"facebook"`.
 
 ### 3. Google Ads Lead Form → Zapier → Housecall Pro (not yet built)
 
 1. New Zap: **Trigger = "Google Ads" → "New Lead Form Submission"**.
-2. Action = **Housecall Pro → Create Lead**, same field mapping, `source` = `"google"`.
+2. Action = **Housecall Pro → Create Customer**, same field mapping, `source` = `"google"`.
 
 ### Later: routing to a marketing team
 
@@ -182,7 +177,7 @@ in `src/data/services.ts`; the account belongs to the Action Renovations Google 
 
 | Event | When |
 |---|---|
-| `generate_lead` | A quote request is sent successfully |
+| `generate_lead` | A quote request is sent and Housecall Pro redirects to `/thank-you/` |
 | `phone_click` | A phone number link is tapped |
 | `book_online_click` | A "Book Online" button is clicked (not whether the booking was finished) |
 

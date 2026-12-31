@@ -139,6 +139,8 @@ export const companyInfo = {
   hcpBookingToken: '3a86fe0e3aa144b9beef091769cbb72a',
   hcpOrgName: 'Action-Renovations-LLC',
   bookingUrl: 'https://book.housecallpro.com/book/Action-Renovations-LLC/3a86fe0e3aa144b9beef091769cbb72a?v2=true',
+  // Housecall Pro Lead Form (Settings > Leads > Share lead form). Public, like the booking link.
+  leadFormUrl: 'https://book.housecallpro.com/lead-form/Action-Renovations-LLC/c9e0969b8f7f43b8af1784c57f2a60c3',
   // Google Analytics 4 measurement ID (public: it appears in the page source).
   gaMeasurementId: 'G-84QZCBC4JT',
   // Housecall Pro organization UUID — used by the chat bubble (Layout.astro) and the reviews widget

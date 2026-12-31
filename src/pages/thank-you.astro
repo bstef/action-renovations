@@ -1,0 +1,50 @@
+---
+export const prerender = true;
+import Layout from '../layouts/Layout.astro';
+import { companyInfo } from '../data/services';
+
+// Housecall Pro's Lead Form sends visitors here after a submission (the redirect URL is set in Housecall
+// Pro under Settings > Leads). Kept out of search results and the sitemap.
+---
+
+<Layout
+  title="Thank You | Action Renovations LLC"
+  description="Your quote request has been sent to Action Renovations LLC."
+  noindex
+>
+  <section class="bg-gold-50 py-20 sm:py-28">
+    <div class="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8 text-center">
+      <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-gold-400">
+        <svg class="h-8 w-8 text-ink" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+        </svg>
+      </div>
+
+      <h1 class="mt-8 font-display text-4xl sm:text-5xl font-extrabold text-ink text-balance">
+        Thanks, We've Got Your Request
+      </h1>
+      <p class="mx-auto mt-5 max-w-xl text-lg text-ink/70 leading-relaxed">
+        A member of our team will look over your project details and get in touch with you shortly.
+      </p>
+      <p class="mt-3 text-ink/70">
+        Need us sooner? Call
+        <a href={companyInfo.phoneHref} class="font-semibold text-ink underline underline-offset-4 hover:text-gold-700">{companyInfo.phone}</a>.
+      </p>
+
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
+        <a
+          href="/our-work/"
+          class="inline-flex items-center rounded-md bg-ink px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-white shadow hover:bg-ink-light transition-colors"
+        >
+          Browse Our Services Gallery
+        </a>
+        <a href="/" class="font-semibold text-ink underline underline-offset-4 hover:text-gold-700">Back to Home</a>
+      </div>
+
+      <p class="mt-14 flex items-center justify-center gap-2 text-sm text-ink/70">
+        Powered by
+        <img src="/images/brand/housecall-pro-logo.svg" alt="Housecall Pro" width="128" height="18" class="h-[18px] w-auto" />
+      </p>
+    </div>
+  </section>
+</Layout>

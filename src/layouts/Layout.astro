@@ -8,8 +8,10 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description: string;
+  /** Keep the page out of search results. */
+  noindex?: boolean;
 }
-const { title, description } = Astro.props;
+const { title, description, noindex = false } = Astro.props;
 const ogImage = new URL('/images/hero-banner.jpg', Astro.site).href;
 const businessSchema = {
   '@context': 'https://schema.org',
@@ -39,6 +41,7 @@ const businessSchema = {
     <link rel="icon" type="image/png" href="/images/brand/logo-dark.png" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
 
     <meta property="og:title" content={title} />
