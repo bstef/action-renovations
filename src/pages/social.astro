@@ -7,7 +7,7 @@ import { socialLinks } from '../data/services';
 const facebook = socialLinks.find((link) => link.name === 'Facebook');
 // Facebook's Page Plugin as a plain iframe (no SDK script). It caps out at 500px wide.
 const facebookFeedUrl = facebook
-  ? `https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(facebook.url)}&tabs=timeline&width=500&height=700&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true`
+  ? `https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(facebook.url)}&tabs=timeline&width=500&height=500&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true`
   : null;
 
 const instagram = socialLinks.find((link) => link.name === 'Instagram');
@@ -61,62 +61,66 @@ const instagramFeedUrl = instagram ? `${instagram.url}embed/` : null;
     </div>
   </section>
 
-  {facebook && facebookFeedUrl && (
-    <section class="py-20 bg-gray-50">
-      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center mb-10">
-        <p class="text-gold-600 font-semibold uppercase tracking-widest text-sm mb-3">Latest Posts</p>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink">From Our Facebook Page</h2>
-      </div>
-      <div class="mx-auto max-w-[540px] px-4">
-        <div class="rounded-2xl bg-white ring-1 ring-black/10 shadow-xl p-3 sm:p-5 overflow-hidden">
-          <iframe
-            src={facebookFeedUrl}
-            width="500"
-            height="700"
-            title="Action Renovations LLC on Facebook"
-            class="w-full border-0 rounded-lg"
-            loading="lazy"
-            allow="encrypted-media"
-          ></iframe>
+  <section class="py-20 bg-gray-50">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center mb-10">
+      <p class="text-gold-600 font-semibold uppercase tracking-widest text-sm mb-3">Latest Posts</p>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink">From Our Facebook and Instagram</h2>
+    </div>
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
+      {facebook && facebookFeedUrl && (
+        <div class="flex w-full min-w-0 max-w-[540px] mx-auto flex-col">
+          <div class="flex-1 rounded-2xl bg-white ring-1 ring-black/10 shadow-xl p-3 sm:p-5 overflow-hidden">
+            <iframe
+              id="facebook-feed"
+              src={facebookFeedUrl}
+              width="500"
+              height="500"
+              title="Action Renovations LLC on Facebook"
+              class="w-full border-0 rounded-lg"
+              loading="lazy"
+              allow="encrypted-media"
+            ></iframe>
+          </div>
+          <p class="mt-6 text-center text-sm text-ink/50">
+            Not loading? <a href={facebook.url} target="_blank" rel="noopener noreferrer" class="font-semibold text-gold-600 hover:text-gold-700">View our page on Facebook</a>.
+          </p>
         </div>
-        <p class="mt-6 text-center text-sm text-ink/50">
-          Not loading? <a href={facebook.url} target="_blank" rel="noopener noreferrer" class="font-semibold text-gold-600 hover:text-gold-700">View our page on Facebook</a>.
-        </p>
-      </div>
-    </section>
-  )}
-
-  {instagram && instagramFeedUrl && (
-    <section class="py-20 bg-white">
-      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center mb-10">
-        <p class="text-gold-600 font-semibold uppercase tracking-widest text-sm mb-3">Latest Photos</p>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink">From Our Instagram</h2>
-      </div>
-      <div class="mx-auto max-w-[540px] px-4">
-        <div class="rounded-2xl bg-white ring-1 ring-black/10 shadow-xl p-3 sm:p-5 overflow-hidden">
-          <iframe
-            id="instagram-feed"
-            src={instagramFeedUrl}
-            width="500"
-            height="500"
-            scrolling="no"
-            title="Action Renovations LLC on Instagram"
-            class="w-full border-0 rounded-lg"
-            loading="lazy"
-            allow="encrypted-media"
-          ></iframe>
+      )}
+      {instagram && instagramFeedUrl && (
+        <div class="flex w-full min-w-0 max-w-[540px] mx-auto flex-col">
+          <div class="flex-1 rounded-2xl bg-white ring-1 ring-black/10 shadow-xl p-3 sm:p-5 overflow-hidden">
+            <iframe
+              id="instagram-feed"
+              src={instagramFeedUrl}
+              width="500"
+              height="500"
+              scrolling="no"
+              title="Action Renovations LLC on Instagram"
+              class="w-full border-0 rounded-lg"
+              loading="lazy"
+              allow="encrypted-media"
+            ></iframe>
+          </div>
+          <p class="mt-6 text-center text-sm text-ink/50">
+            Not loading? <a href={instagram.url} target="_blank" rel="noopener noreferrer" class="font-semibold text-gold-600 hover:text-gold-700">View our profile on Instagram</a>.
+          </p>
         </div>
-        <p class="mt-6 text-center text-sm text-ink/50">
-          Not loading? <a href={instagram.url} target="_blank" rel="noopener noreferrer" class="font-semibold text-gold-600 hover:text-gold-700">View our profile on Instagram</a>.
-        </p>
-      </div>
-    </section>
-  )}
+      )}
+    </div>
+  </section>
 
   <ContactStrip />
 </Layout>
 
 <script>
+  // Facebook draws its plugin at the width in the URL, so ask for the space there is or it is cut off on phones.
+  const facebookFrame = document.querySelector<HTMLIFrameElement>('#facebook-feed');
+  if (facebookFrame && facebookFrame.clientWidth < 500) {
+    const url = new URL(facebookFrame.src);
+    url.searchParams.set('width', String(facebookFrame.clientWidth));
+    facebookFrame.src = url.href;
+  }
+
   // The Instagram embed reports its own height; follow it so there is no blank space below the photos.
   const frame = document.querySelector<HTMLIFrameElement>('#instagram-feed');
   window.addEventListener('message', (event) => {
