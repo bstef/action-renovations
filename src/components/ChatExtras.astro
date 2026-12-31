@@ -1,0 +1,104 @@
+---
+// The quote form is already the main thing on these pages, so the invitation stays off them.
+const showInvite = !['/contact', '/thank-you'].includes(Astro.url.pathname.replace(/\/$/, ''));
+---
+
+{/*
+  Two things around the Housecall Pro chat bubble. Its panel, including "Hello, How can we help?", is
+  Housecall Pro's own page in an iframe: that text can't be edited and nothing can be added inside it.
+    1. An invitation beside the bubble that says the chat is for renovation projects.
+    2. Our Terms and Privacy links in a strip under the open panel.
+  Both follow the "toggleChat" message the chat sends when it loads, opens and closes. If the chat never
+  loads, neither one appears.
+*/}
+{showInvite && (
+  <div id="chat-invite" class="fixed bottom-4 right-[6.25rem] z-40 hidden max-w-[17rem] rounded-2xl bg-white shadow-xl ring-1 ring-black/10">
+    <button type="button" data-chat-open class="block rounded-2xl py-3 pl-4 pr-10 text-left">
+      <span class="block font-display text-sm font-bold text-ink">Planning a renovation?</span>
+      <span class="mt-0.5 block text-sm text-ink/70 sm:hidden">Chat for a free quote.</span>
+      <span class="mt-0.5 hidden text-sm text-ink/70 sm:block">Chat with us about your project and get a free quote.</span>
+    </button>
+    <button type="button" data-chat-dismiss aria-label="Close chat invitation" class="absolute right-1 top-1 flex h-8 w-8 items-center justify-center rounded-full text-ink/60 hover:bg-gray-100 hover:text-ink">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+      </svg>
+    </button>
+  </div>
+)}
+
+<p id="chat-legal" class="fixed bottom-0 right-0 z-[1200] hidden h-11 w-full items-center justify-center bg-white px-3 text-center text-xs text-ink/70 ring-1 ring-black/10 min-[600px]:bottom-2 min-[600px]:right-7 min-[600px]:h-9 min-[600px]:w-[348px] min-[600px]:px-1 min-[600px]:rounded-full min-[600px]:shadow-lg">
+  <span>
+    By chatting, you agree to our
+    <a href="/terms-of-use/" target="_blank" class="underline hover:text-gold-800">Terms</a> and
+    <a href="/privacy-policy/" target="_blank" class="underline hover:text-gold-800">Privacy Policy</a>.
+  </span>
+</p>
+
+<style is:global>
+  /* proChat.js sets the panel's size inline, so making room for the strip needs !important. */
+  .chat-open #proChatIframeContainer {
+    bottom: 2.75rem !important;
+    height: calc(100dvh - 2.75rem) !important;
+  }
+  .chat-open #chat-legal {
+    display: flex;
+  }
+</style>
+
+<script>
+  const CHAT_ORIGIN = 'https://messages.housecallpro.com';
+  const DISMISSED = 'chat-invite-dismissed';
+  const invite = document.getElementById('chat-invite');
+  const chatFrame = () => document.getElementById('proChatIframe') as HTMLIFrameElement | null;
+  let ready = false;
+  let open = false;
+  let opened = false;
+
+  // Storage can be blocked in private browsing; the invitation then just shows again on the next page.
+  const isDismissed = () => {
+    try {
+      return sessionStorage.getItem(DISMISSED) === '1';
+    } catch {
+      return false;
+    }
+  };
+  const dismiss = () => {
+    invite?.classList.add('hidden');
+    try {
+      sessionStorage.setItem(DISMISSED, '1');
+    } catch {}
+  };
+
+  window.addEventListener('message', (event) => {
+    if (event.origin !== CHAT_ORIGIN || event.source !== chatFrame()?.contentWindow) return;
+    let data = event.data;
+    try {
+      if (typeof data === 'string') data = JSON.parse(data);
+    } catch {
+      return;
+    }
+    if (data?.type !== 'toggleChat') return;
+
+    open = data.open === true;
+    document.documentElement.classList.toggle('chat-open', open);
+    if (open) {
+      opened = true;
+      dismiss();
+    }
+    if (!ready) {
+      ready = true;
+      setTimeout(() => {
+        if (!open && !isDismissed()) invite?.classList.remove('hidden');
+      }, 4000);
+    }
+  });
+
+  invite?.querySelector('[data-chat-dismiss]')?.addEventListener('click', dismiss);
+  invite?.querySelector('[data-chat-open]')?.addEventListener('click', () => {
+    // Housecall Pro doesn't document this message, so fall back to the quote form if it stops working.
+    chatFrame()?.contentWindow?.postMessage({ type: 'toggleChat' }, CHAT_ORIGIN);
+    setTimeout(() => {
+      if (!opened) window.location.href = '/contact/';
+    }, 1500);
+  });
+</script>

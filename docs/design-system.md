@@ -12,11 +12,13 @@ step on every page. Colors and fonts are defined in [`tailwind.config.mjs`](../t
 | `gold-50` | `#fdf8ec` | Soft background sections |
 | `gold-300` | `#eec25c` | Gold text on dark, hover on gold buttons |
 | `gold-400` | `#e8ac37` | **Brand gold.** Main buttons, map pins, chat bubble |
-| `gold-600` | `#b87817` | Small headings and links on white |
-| `gold-700` | `#935816` | Hover on gold links |
+| `gold-500` | `#d99a1f` | Icons on white |
+| `gold-700` | `#935816` | Gold text on white: small headings, links, menu highlight |
+| `gold-800` | `#794718` | Hover on gold text |
 | white | `#ffffff` | Page background, cards |
 
-The full gold scale runs from 50 to 900. Softer text uses ink at 60–70% (`text-ink/60`, `text-ink/70`).
+The full gold scale runs from 50 to 900. Softer text uses ink at 60–70% (`text-ink/60`, `text-ink/70`), or white at 60% or
+more on dark. Anything fainter is too hard to read.
 
 ### Readable combinations
 
@@ -31,9 +33,6 @@ Small text should reach a contrast of 4.5 or more; large bold text needs 3.
 | `gold-600` on white | 3.7 | Large bold text only |
 | `gold-400` on white | 2.0 | Never for text |
 
-**To improve:** the small gold headings and "View Service" links use `gold-600` on white, which is below the
-small-text guideline. Changing them to `gold-700` would fix it.
-
 ## Type
 
 | Font | Weights | Used for |
@@ -47,7 +46,7 @@ small-text guideline. Changing them to `gold-700` would fix it.
 | Page title | `font-display text-4xl sm:text-5xl font-extrabold` |
 | Section heading | `font-display text-3xl sm:text-4xl font-bold` |
 | Card heading | `font-display text-xl font-bold` |
-| Small heading above a title | `text-sm font-semibold uppercase tracking-widest text-gold-600` (`text-gold-300` on dark) |
+| Small heading above a title | `text-sm font-semibold uppercase tracking-widest text-gold-700` (`text-gold-300` on dark) |
 | Body | `text-ink/70 leading-relaxed` |
 
 ## Building blocks
@@ -69,7 +68,7 @@ One main button per section. "Get a Free Quote" is the main action; "Book Online
 - Content is at most `max-w-7xl` (1280px) wide, with side padding `px-4 sm:px-6 lg:px-8`.
 - Sections usually have `py-20` and alternate between white, `gold-50` and ink.
 - The full menu appears from 1280px (`xl`). Below that it is a menu button, because the links don't fit.
-- Keep the bottom-right corner clear for the chat bubble.
+- Keep the bottom-right corner clear for the chat bubble and the message beside it.
 
 ## Wording
 

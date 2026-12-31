@@ -32,7 +32,7 @@ needs them.
 | --- | --- | --- |
 | Housecall Pro Lead Form | Quote form on Contact and every service page | `src/components/LeadForm.astro` |
 | Housecall Pro online booking | "Book Online" window | `src/layouts/Layout.astro`, `src/components/BookOnlineButton.astro` |
-| Housecall Pro chat | Chat bubble on every page | `src/layouts/Layout.astro` |
+| Housecall Pro chat | Chat bubble on every page | `src/layouts/Layout.astro`, `src/components/ChatExtras.astro` |
 | Housecall Pro reviews | Reviews page | `src/pages/reviews.astro` |
 | Housecall Pro customer portal | "Customer Login" link | `companyInfo.customerPortalUrl` |
 | Google Analytics 4 | Nothing | `src/components/Analytics.astro` |

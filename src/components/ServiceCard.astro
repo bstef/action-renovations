@@ -1,5 +1,5 @@
 ---
-import type { Service } from '../data/services';
+import { cardSrcset, type Service } from '../data/services';
 
 interface Props {
   service: Service;
@@ -7,11 +7,13 @@ interface Props {
 const { service } = Astro.props;
 ---
 
-<a href={`/services/${service.slug}`} class="group block overflow-hidden rounded-xl bg-white shadow-md ring-1 ring-black/5 hover:shadow-xl transition-shadow">
+<a href={`/services/${service.slug}/`} class="group block overflow-hidden rounded-xl bg-white shadow-md ring-1 ring-black/5 hover:shadow-xl transition-shadow">
   <div class="relative h-56 overflow-hidden">
     <img
       data-photo-source="Pexels stock photo"
       src={service.image}
+      srcset={cardSrcset(service.image)}
+      sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
       alt={service.name}
       loading="lazy"
       class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -21,7 +23,7 @@ const { service } = Astro.props;
   <div class="p-6">
     <h3 class="font-display text-xl font-bold text-ink mb-2">{service.name}</h3>
     <p class="text-sm text-ink/60 leading-relaxed mb-4">{service.shortDescription}</p>
-    <span class="inline-flex items-center gap-1 text-sm font-bold uppercase tracking-wide text-gold-600 group-hover:text-gold-700">
+    <span class="inline-flex items-center gap-1 text-sm font-bold uppercase tracking-wide text-gold-700 group-hover:text-gold-800">
       View Service
       <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
         <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />

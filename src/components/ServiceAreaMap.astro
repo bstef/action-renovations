@@ -39,7 +39,7 @@ const cartoKey = 'cb1_2itn_1_e48b69c936ee97b064518b2c';
     });
 
     const markers = pins.map((pin) => {
-      const marker = window.L.marker([pin.lat, pin.lng], { icon: goldPin }).addTo(map);
+      const marker = window.L.marker([pin.lat, pin.lng], { icon: goldPin, title: pin.name }).addTo(map);
       marker.bindPopup('<span class="ar-map-popup">' + pin.name + '</span>');
       return marker;
     });

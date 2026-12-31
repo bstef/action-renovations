@@ -119,6 +119,9 @@ export const serviceAreaPins: ServiceAreaPin[] = [
   { name: 'Bedminster, NJ', lat: 40.6821, lng: -74.6363 },
 ];
 
+/** srcset for a service photo: every services/x.jpg (1600px wide) has an x-800.jpg beside it for cards. */
+export const cardSrcset = (image: string) => `${image.replace(/\.jpg$/, '-800.jpg')} 800w, ${image} 1600w`;
+
 export const serviceAreas = serviceAreaPins.map((pin) => pin.name);
 
 export const companyInfo = {

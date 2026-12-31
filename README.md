@@ -52,6 +52,11 @@ directly off `src/data/services.ts` so they can't drift out of sync with the act
   ("Follow Us"). Reviews and Social were folded in here rather than added as their own top-level nav
   items — see the breakpoint note below.
 
+The dropdowns open on hover and on keyboard focus. The mobile menu scrolls by itself, because the header is sticky
+and the open menu can be taller than a phone screen.
+
+Write internal links with a trailing slash (`/about/`); without it, Cloudflare adds a redirect.
+
 Every link in both dropdowns is a real `<a>` in the static HTML of every page, one crawl-hop from
 anywhere — deliberate for SEO.
 
@@ -149,7 +154,7 @@ component (shown on most pages), each service page (above the quote form), and t
 Booking config (token, org name, and the fallback booking-page URL) lives in `companyInfo` in
 `src/data/services.ts`.
 
-**Two gotchas found while wiring this up:**
+**Three gotchas:**
 
 1. **Don't put `class="hcp-button"` on the trigger element.** The HCP script scans the page for
    that exact class name and force-overrides its CSS (to HCP's own blue), clobbering whatever
@@ -158,6 +163,10 @@ Booking config (token, org name, and the fallback booking-page URL) lives in `co
 2. **The booking window can be blank on `localhost` and `*.pages.dev`.** It opens but shows nothing there, probably
    because Housecall Pro limits it to the business's own domain. It works on `actionrenovations.net` (checked
    2026-12-31), so test booking there.
+
+3. **Load the script with `defer`, not `async`** (Housecall Pro's snippet uses `async`). The script adds to `<body>`
+   right away, so if it ran early it crashed, Book Online did nothing, and the quote form couldn't redirect to
+   `/thank-you/`.
 
 ## Analytics (Google Analytics 4)
 
@@ -171,9 +180,22 @@ in `src/data/services.ts`; the account belongs to the Action Renovations Google 
 | `phone_click` | A phone number link is tapped |
 | `book_online_click` | A "Book Online" button is clicked (not whether the booking was finished) |
 
+Ad blockers and some home networks (such as eero's ad blocking) stop Analytics loading, so visits from those aren't
+counted. Check Realtime from a phone on mobile data.
+
 Never send names, contact details or form text to Google; the Privacy Policy says we don't.
 
 ## Chat bubble (Housecall Pro)
+
+The panel's "Hello, How can we help?" and its form are fixed by Housecall Pro; only the bubble color can be changed.
+`src/components/ChatExtras.astro` adds two things around it:
+
+- **An invitation beside the bubble** ("Planning a renovation?"), 4 seconds after the chat loads. Clicking it opens the
+  chat. Once closed or used, it stays away for the rest of the visit. It isn't shown on the contact and thank-you pages.
+- **Terms and Privacy Policy links** in a strip under the open panel.
+
+Both rely on `toggleChat` messages that Housecall Pro doesn't document. If those change, the invitation and the strip
+stop appearing, and the bubble itself keeps working.
 
 The same Housecall Pro chat widget the old actionrenovations.net site used is loaded on every page,
 at the end of `<body>` in `src/layouts/Layout.astro`: a single `proChat.js` script tag that renders
@@ -220,6 +242,9 @@ Sources, each checked on 2026-12-30 as marked "License: Free" on its Pexels page
 | `services/plumbing.jpg` | [13726337](https://www.pexels.com/photo/13726337/) | Markus Winkler |
 | `services/driveways.jpg` | [24524484](https://www.pexels.com/photo/24524484/) | Thomas P |
 | `services/roofing.jpg` | [29114658](https://www.pexels.com/photo/29114658/) | Jan van der Wolf |
+
+Service photos come in two sizes: `x.jpg` (1600px wide, page headers) and `x-800.jpg` (800px, cards, through
+`cardSrcset` in `src/data/services.ts`). Add both when you swap one, saved as JPEG at about 70% quality.
 
 Each stock photo's `<img>` tag carries `data-photo-source="Pexels stock photo"`, which visitors don't see; remove it
 when you swap in your own photo. The visible notice that photos are stock images is on `/our-work` and in the Terms of Use.

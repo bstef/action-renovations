@@ -25,7 +25,7 @@ const otherServices = services.filter((s) => s.slug !== service.slug).slice(0, 3
     <img data-photo-source="Pexels stock photo" src={service.image} alt={service.name} class="absolute inset-0 h-full w-full object-cover" style={service.slug === 'electrical-services' ? 'object-position: center 15%' : undefined} />
     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10"></div>
     <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-10 w-full">
-      <a href="/services" class="text-white/70 text-sm font-semibold hover:text-white">&larr; All Services</a>
+      <a href="/services/" class="text-white/70 text-sm font-semibold hover:text-white">&larr; All Services</a>
       <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-white mt-2">{service.name}</h1>
     </div>
   </section>
@@ -59,7 +59,7 @@ const otherServices = services.filter((s) => s.slug !== service.slug).slice(0, 3
             Book {service.name} Online
           </BookOnlineButton>
           <div class="relative text-center">
-            <span class="relative bg-white px-3 text-xs font-semibold uppercase tracking-wide text-ink/40">Or Request a Free Quote</span>
+            <span class="relative bg-white px-3 text-xs font-semibold uppercase tracking-wide text-ink/70">Or Request a Free Quote</span>
             <div class="absolute inset-x-0 top-1/2 -z-10 border-t border-black/10"></div>
           </div>
           <LeadForm heading={`Get a Free Quote for ${service.name}`} />
