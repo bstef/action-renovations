@@ -4,8 +4,8 @@ Marketing site for Action Renovations LLC, built with [Astro](https://astro.buil
 [Cloudflare Pages](https://pages.cloudflare.com/). Quote requests go straight to
 Housecall Pro through its embedded Lead Form.
 
-**Live:** [actionrenovations.net](https://actionrenovations.net) (main domain) and
-[actionrenos.com](https://actionrenos.com) (same site). Cloudflare's own address is
+**Live:** [actionrenovations.net](https://actionrenovations.net).
+[actionrenos.com](https://actionrenos.com) redirects there. Cloudflare's own address is
 [action-renovations.pages.dev](https://action-renovations.pages.dev).
 
 ## Documentation
@@ -214,12 +214,13 @@ Both rely on `toggleChat` messages that Housecall Pro doesn't document. If those
 stop appearing, and the bubble itself keeps working.
 
 The same Housecall Pro chat widget the old actionrenovations.net site used is loaded on every page,
-at the end of `<body>` in `src/layouts/Layout.astro`: a single `proChat.js` script tag that renders
+from the end of `<body>` in `src/layouts/Layout.astro`: a single `proChat.js` script tag that renders
 a fixed bottom-right bubble, opening a "Hello, how can we help?" form (name + phone). Conversations
 land in Housecall Pro's messaging inbox. Its `data-color` is the site gold (`#e8ac37`), and
 `data-organization` is `companyInfo.hcpOrganizationUuid` (also used by the `/reviews` widget).
 
-Keep the tag's `id="housecall-pro-chat-bubble"` and its position at the end of `<body>`:
+The tag is added once the page has finished loading, because the chat downloads about 400 KB. Keep its
+`id="housecall-pro-chat-bubble"`:
 `proChat.js` looks itself up by that id to read its settings and appends its iframe to `<body>` as
 soon as it runs.
 
@@ -259,8 +260,10 @@ Sources, each checked on 2026-12-30 as marked "License: Free" on its Pexels page
 | `services/driveways.jpg` | [24524484](https://www.pexels.com/photo/24524484/) | Thomas P |
 | `services/roofing.jpg` | [29114658](https://www.pexels.com/photo/29114658/) | Jan van der Wolf |
 
-Service photos come in two sizes: `x.jpg` (1600px wide, page headers) and `x-800.jpg` (800px, cards, through
-`cardSrcset` in `src/data/services.ts`). Add both when you swap one, saved as JPEG at about 70% quality.
+To add or replace a photo, save it as a JPEG about 1600px wide, then run `npm run photos`. That makes the smaller WebP
+copies visitors actually download (`x-800.webp`, `x-1600.webp`, and an upright `hero-banner-phone.webp` for the home
+banner on phones); `photoSrcset` in `src/data/services.ts` points to them. The JPEG is the fallback for old browsers and
+the picture shown when a page is shared. Browsers keep photos for a day, so a replaced photo can take that long to show.
 
 Each stock photo's `<img>` tag carries `data-photo-source="Pexels stock photo"`, which visitors don't see; remove it
 when you swap in your own photo. The visible notice that photos are stock images is on `/our-work` and in the Terms of Use.
@@ -330,7 +333,7 @@ npx wrangler@4 pages deploy ./dist --project-name=action-renovations --branch=ma
 
 - **`actionrenovations.net`** is the main domain. `www.` redirects to it, and `site` in `astro.config.mjs` (so every
   page's canonical URL and the sitemap) uses it.
-- **`actionrenos.com`** serves the same site. The canonical URLs tell search engines that `actionrenovations.net` is
-  the original.
+- **`actionrenos.com`** (with or without `www.`) permanently redirects to the same page on `actionrenovations.net`,
+  through a Cloudflare redirect rule on that domain (Rules → Redirect Rules), not code in this project.
 - The previous site's `/about-us` and `/contact-us` URLs redirect to `/about/` and `/contact/` through
   `public/_redirects`, which Pages applies itself.

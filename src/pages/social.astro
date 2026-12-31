@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ContactStrip from '../components/ContactStrip.astro';
-import { socialLinks } from '../data/services';
+import { photoSrcset, socialLinks } from '../data/services';
 
 const facebook = socialLinks.find((link) => link.name === 'Facebook');
 // Facebook's Page Plugin as a plain iframe (no SDK script). It caps out at 500px wide.
@@ -19,7 +19,7 @@ const instagramFeedUrl = instagram ? `${instagram.url}embed/` : null;
   description="Follow Action Renovations LLC on Facebook, Instagram and Google for project updates and renovation ideas from Morris County, NJ."
 >
   <section class="relative min-h-44 flex items-center overflow-hidden py-4">
-    <img data-photo-source="Pexels stock photo" fetchpriority="high" src="/images/services/kitchen.jpg" alt="Renovated kitchen" class="absolute inset-0 h-full w-full object-cover" />
+    <img data-photo-source="Pexels stock photo" fetchpriority="high" src="/images/services/kitchen.jpg" srcset={photoSrcset('/images/services/kitchen.jpg')} sizes="100vw" alt="Renovated kitchen" class="absolute inset-0 h-full w-full object-cover" />
     <div class="absolute inset-0 bg-black/60"></div>
     <div class="relative mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8 flex flex-col gap-2 md:flex-row md:items-center md:gap-10">
       <h1 class="shrink-0 font-display text-4xl sm:text-5xl font-extrabold text-white">Follow Us</h1>

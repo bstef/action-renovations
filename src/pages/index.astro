@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import ContactStrip from '../components/ContactStrip.astro';
 import BookOnlineButton from '../components/BookOnlineButton.astro';
-import { services, serviceAreas, serviceAreaPins, companyInfo } from '../data/services';
+import { companyInfo, photoSrcset, serviceAreaPins, serviceAreas, services } from '../data/services';
 
 const stats = [
   { value: `${serviceAreaPins.length}+`, label: 'Towns & Communities Served' },
@@ -18,7 +18,10 @@ const stats = [
   description="Kitchens, bathrooms, flooring, roofing, decks and more in Morris and northern Somerset County, NJ. NJ HIC registered and insured. Request a free quote."
 >
   <section class="relative h-[600px] sm:h-[680px] flex items-center overflow-hidden">
-    <img data-photo-source="Pexels stock photo" fetchpriority="high" src="/images/hero-banner.jpg" alt="Renovated kitchen" class="absolute inset-0 h-full w-full object-cover" />
+    <picture>
+      <source media="(max-width: 639px)" srcset="/images/hero-banner-phone.webp" />
+      <img data-photo-source="Pexels stock photo" fetchpriority="high" src="/images/hero-banner.jpg" srcset={photoSrcset('/images/hero-banner.jpg')} sizes="100vw" alt="Renovated kitchen" class="absolute inset-0 h-full w-full object-cover" />
+    </picture>
     <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/10"></div>
     <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full">
       <p class="text-gold-300 font-semibold uppercase tracking-widest text-sm mb-4">
@@ -105,7 +108,7 @@ const stats = [
   <section class="py-20 bg-white">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
       <div class="relative h-96 rounded-2xl overflow-hidden shadow-xl">
-        <img data-photo-source="Pexels stock photo" src="/images/about-hero.jpg" alt="Modern kitchen design" class="h-full w-full object-cover" />
+        <img data-photo-source="Pexels stock photo" src="/images/about-hero.jpg" srcset={photoSrcset('/images/about-hero.jpg')} sizes="(min-width: 1024px) 600px, 100vw" alt="Modern kitchen design" loading="lazy" class="h-full w-full object-cover" />
       </div>
       <div>
         <p class="text-gold-700 font-semibold uppercase tracking-widest text-sm mb-3">Areas We Serve</p>

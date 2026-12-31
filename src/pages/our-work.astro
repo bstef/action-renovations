@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ContactStrip from '../components/ContactStrip.astro';
-import { cardSrcset, services } from '../data/services';
+import { photoSrcset, services } from '../data/services';
 ---
 
 <Layout
@@ -9,7 +9,7 @@ import { cardSrcset, services } from '../data/services';
   description="Browse the kinds of kitchen, bathroom, flooring, roofing and outdoor projects Action Renovations LLC takes on in Morris County, NJ."
 >
   <section class="relative h-72 flex items-center overflow-hidden">
-    <img data-photo-source="Pexels stock photo" fetchpriority="high" src="/images/services/bathroom.jpg" alt="Renovation project examples" class="absolute inset-0 h-full w-full object-cover" />
+    <img data-photo-source="Pexels stock photo" fetchpriority="high" src="/images/services/bathroom.jpg" srcset={photoSrcset('/images/services/bathroom.jpg')} sizes="100vw" alt="Renovation project examples" class="absolute inset-0 h-full w-full object-cover" />
     <div class="absolute inset-0 bg-black/60"></div>
     <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-white">Our Work</h1>
@@ -32,7 +32,7 @@ import { cardSrcset, services } from '../data/services';
       <div class="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
         {services.map((service) => (
           <a href={`/services/${service.slug}/`} class="group block break-inside-avoid overflow-hidden rounded-xl shadow-md ring-1 ring-black/5 relative">
-            <img data-photo-source="Pexels stock photo" src={service.image} srcset={cardSrcset(service.image)} sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" alt={service.name} loading="lazy" class="w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <img data-photo-source="Pexels stock photo" src={service.image} srcset={photoSrcset(service.image)} sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" alt={service.name} loading="lazy" class="w-full object-cover transition-transform duration-500 group-hover:scale-105" />
             <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/0 to-black/0"></div>
             <div class="absolute bottom-0 left-0 p-4">
               <p class="text-white font-display font-bold">{service.name}</p>

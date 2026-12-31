@@ -12,7 +12,8 @@
     "build": "astro build",
     "preview": "npx wrangler@4 pages dev ./dist",
     "astro": "astro",
-    "deploy": "npm run build && npx wrangler@4 pages deploy ./dist"
+    "deploy": "npm run build && npx wrangler@4 pages deploy ./dist",
+    "photos": "node scripts/photos.mjs"
   },
   "dependencies": {
     "astro": "^7.5.7"
@@ -20,6 +21,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "autoprefixer": "^10.4.20",
+    "sharp": "^0.35.6",
     "tailwindcss": "^3.4.19",
     "typescript": "^6.0.0"
   },

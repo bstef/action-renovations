@@ -150,8 +150,9 @@ export const serviceAreaPins: ServiceAreaPin[] = [
   { name: 'Bedminster, NJ', lat: 40.6821, lng: -74.6363 },
 ];
 
-/** srcset for a service photo: every services/x.jpg (1600px wide) has an x-800.jpg beside it for cards. */
-export const cardSrcset = (image: string) => `${image.replace(/\.jpg$/, '-800.jpg')} 800w, ${image} 1600w`;
+/** Smaller WebP copies of a photo in public/images/, made by `npm run photos`. The JPEG stays as the fallback. */
+export const photoSrcset = (photo: string) =>
+  [800, 1600].map((width) => `${photo.replace(/\.jpg$/, `-${width}.webp`)} ${width}w`).join(', ');
 
 export const serviceAreas = serviceAreaPins.map((pin) => pin.name);
 

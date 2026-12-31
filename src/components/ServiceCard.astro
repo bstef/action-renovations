@@ -1,5 +1,5 @@
 ---
-import { cardSrcset, type Service } from '../data/services';
+import { photoSrcset, type Service } from '../data/services';
 
 interface Props {
   service: Service;
@@ -12,7 +12,7 @@ const { service } = Astro.props;
     <img
       data-photo-source="Pexels stock photo"
       src={service.image}
-      srcset={cardSrcset(service.image)}
+      srcset={photoSrcset(service.image)}
       sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
       alt={service.name}
       loading="lazy"

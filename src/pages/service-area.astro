@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import ContactStrip from '../components/ContactStrip.astro';
 import ServiceAreaMap from '../components/ServiceAreaMap.astro';
-import { serviceAreas, companyInfo } from '../data/services';
+import { companyInfo, photoSrcset, serviceAreas } from '../data/services';
 ---
 
 <Layout
@@ -10,7 +10,7 @@ import { serviceAreas, companyInfo } from '../data/services';
   description="Home renovations in Morristown, Mendham, Rockaway, Cedar Knolls, Bernardsville, Bedminster, Far Hills and nearby towns. See if we cover your neighborhood."
 >
   <section class="relative h-72 flex items-center overflow-hidden">
-    <img data-photo-source="Pexels stock photo" fetchpriority="high" src="/images/hero-banner.jpg" alt="Morris and Northern Somerset County, NJ" class="absolute inset-0 h-full w-full object-cover" />
+    <img data-photo-source="Pexels stock photo" fetchpriority="high" src="/images/hero-banner.jpg" srcset={photoSrcset('/images/hero-banner.jpg')} sizes="100vw" alt="Morris and Northern Somerset County, NJ" class="absolute inset-0 h-full w-full object-cover" />
     <div class="absolute inset-0 bg-black/60"></div>
     <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-white">Service Area</h1>

@@ -26,7 +26,7 @@ needs them.
 | --- | --- |
 | [GitHub](https://github.com/bstef/action-renovations) | Holds the code. A push to `main` publishes the site. |
 | [Cloudflare Pages](https://pages.cloudflare.com) | Builds the site and serves it on both domains |
-| Cloudflare DNS | Points `actionrenovations.net` and `actionrenos.com` at the site |
+| Cloudflare DNS | Points `actionrenovations.net` at the site and redirects `actionrenos.com` to it |
 
 ## Connected services
 
@@ -39,7 +39,7 @@ needs them.
 | Housecall Pro customer portal | "Customer Login" link | `companyInfo.customerPortalUrl` |
 | Google Analytics 4 | Nothing | `src/components/Analytics.astro` |
 | Cloudflare Web Analytics | Nothing | Managed in Cloudflare; no code here |
-| Google Fonts | Inter and Poppins | `src/layouts/Layout.astro` |
+| Google Fonts | Inter and Poppins, downloaded when the site is built and served from our own domain | `astro.config.mjs` |
 | Google reCAPTCHA | Badge on the quote form (part of Housecall Pro's form) | Not in this repo |
 | Leaflet 1.9.4 and CARTO | Service area map | `src/components/ServiceAreaMap.astro` |
 | Facebook and Instagram embeds | Follow Us page | `src/pages/social.astro` |

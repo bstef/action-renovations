@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ContactStrip from '../components/ContactStrip.astro';
-import { companyInfo } from '../data/services';
+import { companyInfo, photoSrcset } from '../data/services';
 ---
 
 <Layout
@@ -9,7 +9,7 @@ import { companyInfo } from '../data/services';
   description="Action Renovations LLC is an NJ HIC registered, insured renovation company serving homeowners across Morris and northern Somerset County, NJ."
 >
   <section class="relative h-72 flex items-center overflow-hidden">
-    <img data-photo-source="Pexels stock photo" fetchpriority="high" src="/images/about-hero.jpg" alt="Modern kitchen design" class="absolute inset-0 h-full w-full object-cover" />
+    <img data-photo-source="Pexels stock photo" fetchpriority="high" src="/images/about-hero.jpg" srcset={photoSrcset('/images/about-hero.jpg')} sizes="100vw" alt="Modern kitchen design" class="absolute inset-0 h-full w-full object-cover" />
     <div class="absolute inset-0 bg-black/60"></div>
     <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-white">About Us</h1>

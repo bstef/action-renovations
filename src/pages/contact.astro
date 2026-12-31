@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import LeadForm from '../components/LeadForm.astro';
 import BookOnlineButton from '../components/BookOnlineButton.astro';
-import { companyInfo, serviceAreas } from '../data/services';
+import { companyInfo, photoSrcset, serviceAreas } from '../data/services';
 ---
 
 <Layout
@@ -10,7 +10,7 @@ import { companyInfo, serviceAreas } from '../data/services';
   description="Request a free renovation quote in Morris or northern Somerset County, NJ. Send your project details online, chat with us, or call (848) 800-2320."
 >
   <section class="relative h-72 flex items-center overflow-hidden">
-    <img data-photo-source="Pexels stock photo" fetchpriority="high" src="/images/hero-banner.jpg" alt="Contact Action Renovations" class="absolute inset-0 h-full w-full object-cover" />
+    <img data-photo-source="Pexels stock photo" fetchpriority="high" src="/images/hero-banner.jpg" srcset={photoSrcset('/images/hero-banner.jpg')} sizes="100vw" alt="Contact Action Renovations" class="absolute inset-0 h-full w-full object-cover" />
     <div class="absolute inset-0 bg-black/60"></div>
     <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-white">Contact Us</h1>
