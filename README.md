@@ -232,6 +232,11 @@ site. The `token` query param is a **stable, per-account API key** (Housecall Pr
 `customer_portal_api_key`), not a per-session/per-customer token — the previous site
 had the same value in its page markup for every visitor. Safe to keep hardcoded as a permanent link.
 
+## Common questions
+
+Each service page shows the questions in `src/data/faqs.ts`, listed by service slug. The permit answers follow New
+Jersey's construction code, and the sections used are noted at the top of that file.
+
 ## Images
 
 Every photo in `public/images/` (hero, about, and all 9 service categories) is a free-license
