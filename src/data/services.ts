@@ -8,7 +8,11 @@ export interface Service {
   shortDescription: string;
   longDescription: string;
   image: string;
+  /** Which part of the photo the page banner keeps when it crops; the middle if left out. */
+  imagePosition?: string;
   highlights: string[];
+  /** Slugs to list first under "Explore More Services". */
+  related?: string[];
 }
 
 export const services: Service[] = [
@@ -88,6 +92,7 @@ export const services: Service[] = [
     longDescription:
       'Electrical work performed by licensed NJ electrical subcontractors — everything from essential upgrades and smart home integration to complete rewiring and lighting design. We ensure safety, efficiency, and aesthetic appeal through meticulous workmanship and modern solutions.',
     image: '/images/services/electrical.jpg',
+    imagePosition: 'center 15%',
     highlights: ['Electrical work performed by licensed NJ electrical subcontractors', 'Smart home integration', 'Full rewiring', 'Custom lighting design'],
   },
   {
@@ -105,16 +110,32 @@ export const services: Service[] = [
   },
   {
     slug: 'driveways-and-walkways',
-    name: 'Driveways, Patios & Decks',
-    searchName: 'Driveways, Patios & Decks',
+    name: 'Driveways & Patios',
+    searchName: 'Driveways & Patios',
     metaDescription:
-      'Concrete and paver driveways, brick walkways, patios and custom decks in Morris and northern Somerset County, NJ. Get a free quote.',
+      'Concrete and paver driveways, brick walkways and patios in Morris and northern Somerset County, NJ. Get a free quote.',
     shortDescription:
-      'Driveways and walkways in quality concrete, premium pavers, and elegant brickwork — plus custom patios and decks.',
+      'Driveways and walkways in quality concrete, premium pavers, and elegant brickwork — plus custom patios.',
     longDescription:
-      "We craft stunning entrances using quality concrete, premium pavers, and elegant brickwork. Our skilled team extends your living space outdoors with custom deck and patio construction, creating functional, beautiful areas for relaxation and entertainment.",
+      "We craft stunning entrances using quality concrete, premium pavers, and elegant brickwork. Our skilled team extends your living space outdoors with custom patios, creating functional, beautiful areas for relaxation and entertainment.",
     image: '/images/services/driveways.jpg',
-    highlights: ['Concrete & paver driveways', 'Brickwork & walkways', 'Deck construction', 'Patio installation'],
+    highlights: ['Concrete & paver driveways', 'Brickwork & walkways', 'Patio installation'],
+    related: ['decks'],
+  },
+  {
+    slug: 'decks',
+    name: 'Decks',
+    searchName: 'Deck Building',
+    metaDescription:
+      'Custom deck building in Morris and northern Somerset County, NJ: new decks, deck replacement, stairs and railings. Get a free quote.',
+    shortDescription:
+      'Custom decks built around your home and yard — new decks, replacements, stairs, and railings.',
+    longDescription:
+      'We build custom decks that extend your living space outdoors. We start with how you want to use the deck, whether that is family dinners, a grill area, or a quiet place to sit, then plan the size, layout, stairs, and railings to suit your home and yard.',
+    image: '/images/services/decks.jpg',
+    imagePosition: 'center 78%',
+    highlights: ['Custom deck construction', 'Deck replacement', 'Stairs & railings', 'Wood & composite decking'],
+    related: ['driveways-and-walkways'],
   },
   {
     slug: 'roofing',

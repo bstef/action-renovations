@@ -12,8 +12,9 @@ const placement: Record<string, string> = {
   'painting-and-finishing': 'md:row-start-2 md:col-start-5 md:col-span-2',
   'electrical-services': 'md:row-start-3 md:col-start-1',
   'plumbing-services': 'md:row-start-3 md:col-start-2',
-  roofing: 'md:row-start-3 md:col-start-3 md:col-span-2',
-  'driveways-and-walkways': 'col-span-2 md:row-start-3 md:col-start-5',
+  roofing: 'md:row-start-3 md:col-start-3',
+  decks: 'md:row-start-3 md:col-start-4',
+  'driveways-and-walkways': 'md:row-start-3 md:col-start-5 md:col-span-2',
 };
 const rooms = [...services].sort(
   (a, b) => Object.keys(placement).indexOf(a.slug) - Object.keys(placement).indexOf(b.slug),

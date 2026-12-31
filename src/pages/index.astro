@@ -94,7 +94,7 @@ const stats = [
           expertise to create a space that truly feels like home.
         </p>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:[&>*:last-child:nth-child(3n+1)]:col-start-2">
         {services.map((service) => <ServiceCard service={service} />)}
       </div>
       <div class="text-center mt-12">

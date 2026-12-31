@@ -31,7 +31,7 @@ list of services are in [docs/tech-stack.md](docs/tech-stack.md).
 | --- | --- |
 | `/` | Home — hero, financing banner, services grid, area/stats, contact strip. |
 | `/about` | About Us. |
-| `/services` | All 9 services, also reachable via the header's Services dropdown. |
+| `/services` | All 10 services, also reachable via the header's Services dropdown. |
 | `/services/[slug]` | One page per service (`src/data/services.ts` → `services` array drives this). |
 | `/service-area` | Town list + interactive Leaflet map (see below). |
 | `/our-work` | One representative photo per service category — not real job case studies yet. Ends with a "Read Our Reviews" banner linking to `/reviews`. |
@@ -47,7 +47,7 @@ list of services are in [docs/tech-stack.md](docs/tech-stack.md).
 The header has two hover dropdowns (desktop) / `<details>` accordions (mobile), both driving
 directly off `src/data/services.ts` so they can't drift out of sync with the actual pages:
 
-- **Services** → all 9 service pages, plus "View All Services".
+- **Services** → all 10 service pages, plus "View All Services".
 - **Our Work** → `/our-work` ("Services Gallery"), `/reviews` ("Customer Reviews"), and `/social`
   ("Follow Us"). Reviews and Social were folded in here rather than added as their own top-level nav
   items — see the breakpoint note below.
@@ -239,7 +239,7 @@ Jersey's construction code, and the sections used are noted at the top of that f
 
 ## Images
 
-Every photo in `public/images/` (hero, about, and all 9 service categories) is a free-license
+Every photo in `public/images/` (hero, about, and all 10 service categories) is a free-license
 stock photo from [Pexels](https://www.pexels.com) (Pexels License — free for commercial use, no
 attribution required). These are **not** photos of Action Renovations' actual completed work.
 
@@ -263,6 +263,7 @@ Sources, each checked on 2026-12-30 as marked "License: Free" on its Pexels page
 | `services/electrical.jpg` | [4800175](https://www.pexels.com/photo/4800175/) | Curtis Adams |
 | `services/plumbing.jpg` | [13726337](https://www.pexels.com/photo/13726337/) | Markus Winkler |
 | `services/driveways.jpg` | [24524484](https://www.pexels.com/photo/24524484/) | Thomas P |
+| `services/decks.jpg` | [10847167](https://www.pexels.com/photo/10847167/) | Đỗ Huy Hoàng (checked 2026-12-31) |
 | `services/roofing.jpg` | [29114658](https://www.pexels.com/photo/29114658/) | Jan van der Wolf |
 
 To add or replace a photo, save it as a JPEG about 1600px wide, then run `npm run photos`. That makes the smaller WebP
@@ -290,7 +291,7 @@ implying Action Renovations holds those licenses (`src/data/services.ts`, homepa
 
 ## Footer (`src/components/Footer.astro`)
 
-Four columns (company info + license, all 9 services, the full service-area town list, and
+Four columns (company info + license, all 10 services, the full service-area town list, and
 company/site links including Customer Reviews and Follow Us), then two full-width rows below:
 
 - **Payment methods** (left) — Visa, Mastercard, Amex, Discover, Apple Pay, Google Pay, as

@@ -8,7 +8,7 @@ export interface Faq {
 /**
  * Common questions on each service page, by service slug.
  * Permit answers follow New Jersey's Uniform Construction Code: N.J.A.C. 5:23-2.7 (ordinary maintenance, no permit)
- * and 5:23-2.17A (minor work, permit required). Read 2026-12-31; check them again before changing those answers.
+ * and 5:23-2.17A (minor work, permit required). Deck repairs are 5:23-2.7(c)1xiii. Read 2026-12-31; check them again before changing those answers.
  */
 export const faqs: Record<string, Faq[]> = {
   'kitchen-overhauls': [
@@ -166,19 +166,41 @@ export const faqs: Record<string, Faq[]> = {
         'Concrete usually costs less up front and gives a clean, simple look. Pavers offer more colors and patterns, and a damaged paver can be replaced on its own. Both need a well-prepared base to handle New Jersey winters.',
     },
     {
-      question: 'How much does a new driveway, patio or deck cost?',
+      question: 'How much does a new driveway or patio cost?',
       answer:
-        'The price depends on the size, the material, how much digging or grading is needed, and what has to be removed first. For decks, height, stairs and railings matter too. We confirm the scope at a site visit before giving you a price.',
+        'The price depends on the size, the material, how much digging or grading is needed, and what has to be removed first. We confirm the scope at a site visit before giving you a price.',
     },
     {
-      question: 'Do I need a permit for a deck, patio or driveway in New Jersey?',
+      question: 'Do I need a permit for a driveway or patio in New Jersey?',
       answer:
-        'A new deck needs a construction permit. Rules for driveways and patios vary by town and can include zoning approval, so check with your town before work begins.',
+        'Rules for driveways and patios vary by town and can include zoning approval, so check with your town before work begins.',
     },
     {
       question: 'What is the best time of year for this work?',
       answer:
         'Spring through fall is best for most concrete and paver work, because the ground is not frozen. Planning in the winter gives you time for design and any town approvals.',
+    },
+  ],
+  decks: [
+    {
+      question: 'Should I choose wood or composite decking?',
+      answer:
+        'Pressure-treated wood usually costs less up front, but it needs regular cleaning and staining or sealing. Composite costs more at the start and needs little more than cleaning. Composite can also get hotter in direct sun, so think about how much shade the deck will have.',
+    },
+    {
+      question: 'How much does a new deck cost?',
+      answer:
+        'The main factors are the size and height of the deck, the decking material, the stairs and railings, and whether an old deck has to come out first. We confirm the scope at a site visit before giving you a price.',
+    },
+    {
+      question: 'Do I need a permit to build a deck in New Jersey?',
+      answer:
+        'A new deck needs a construction permit, and your town may also have zoning rules, such as how close it can be to your property line. Replacing worn boards or railings with similar materials in the same place generally does not need a permit, unless the deck helps support a roof or part of the house.',
+    },
+    {
+      question: 'Should I repair or replace my deck?',
+      answer:
+        'A few worn boards or a loose railing can often be fixed on their own. Soft or rotting posts and beams, a deck that sways, or one pulling away from the house are signs of a bigger problem. Stay off the deck until it has been checked.',
     },
   ],
   roofing: [
