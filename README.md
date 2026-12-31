@@ -4,21 +4,25 @@ Marketing site for Action Renovations LLC, built with [Astro](https://astro.buil
 [Cloudflare Pages](https://pages.cloudflare.com/). Quote requests go straight to
 Housecall Pro through its embedded Lead Form.
 
-**Live:** [actionrenos.com](https://actionrenos.com) and
-[action-renovations.pages.dev](https://action-renovations.pages.dev). The main
-`actionrenovations.net` domain has **not** been cut over yet — it still serves the old Duda site;
-see "Deploying" below.
+**Live:** [actionrenovations.net](https://actionrenovations.net) (main domain) and
+[actionrenos.com](https://actionrenos.com) (same site). Cloudflare's own address is
+[action-renovations.pages.dev](https://action-renovations.pages.dev).
+
+## Documentation
+
+| Read this | For |
+| --- | --- |
+| [Tech stack](docs/tech-stack.md) | Every tool and outside service, what it does, and where it is set up. |
+| [How it works](docs/how-it-works.md) | Diagrams: how pages, quote requests, bookings, analytics and publishing flow. |
+| [Design system](docs/design-system.md) | Colors, type, buttons, cards, page layout and wording rules. |
+| This README | Setup, page-by-page notes, known gotchas and deploying. |
 
 ## Stack
 
-- **Astro 5** (`output: 'server'`) — pages are prerendered to static HTML at build time
-  (`export const prerender = true` on every page), except `/api/lead`, which runs as a
-  Cloudflare Pages Function.
-- **Tailwind CSS** for styling.
-- **@astrojs/cloudflare** adapter — ships a single Worker (`_worker.js`) alongside the static assets.
-- **Leaflet** (CDN, client-side only) for the interactive map on `/service-area`.
-- **Housecall Pro's online-booking widget script** (loaded site-wide, see "Online booking" below)
-  and **reviews widget** (embedded via iframe on `/reviews` only).
+Astro 5 + Tailwind CSS 3, hosted on Cloudflare Pages, with Housecall Pro handling quote requests, booking,
+chat, reviews and customer login. Pages are prerendered to static HTML (`export const prerender = true` in each
+page); the site has no server code of its own. Versions and the full
+list of services are in [docs/tech-stack.md](docs/tech-stack.md).
 
 ## Pages
 
@@ -31,11 +35,11 @@ see "Deploying" below.
 | `/service-area` | Town list + interactive Leaflet map (see below). |
 | `/our-work` | One representative photo per service category — not real job case studies yet. Ends with a "Read Our Reviews" banner linking to `/reviews`. |
 | `/reviews` | Embeds the real Housecall Pro reviews widget (iframe) in a card styled to match the site, plus a "Leave Us a Google Review" button (`companyInfo.googleReviewUrl`, the Business Profile's "Ask for reviews" link). |
-| `/social` | "Follow Us" — Facebook, Instagram, and Google Business Profile cards an embedded Facebook Page Plugin timeline, and an embedded Instagram profile with recent posts side by side on wide screens (both plain iframes, no SDK; a short script asks Facebook for the width available so it is not cut off on phones; the Instagram box resizes to the height the embed reports, and the account has to stay public). Accounts live in `socialLinks` in `src/data/services.ts`. |
+| `/social` | "Follow Us" — Facebook, Instagram, and Google Business Profile cards, an embedded Facebook Page Plugin timeline, and an embedded Instagram profile with recent posts side by side on wide screens (both plain iframes, no SDK; a short script asks Facebook for the width available so it is not cut off on phones; the Instagram box resizes to the height the embed reports, and the account has to stay public). Accounts live in `socialLinks` in `src/data/services.ts`. |
 | `/financing` | HFS Financial partnership page (see below). |
 | `/contact` | Contact info, a "prefer to book instantly?" Book Online callout, and the lead form. |
+| `/privacy-policy`, `/terms-of-use` | Legal pages. Both use `src/components/LegalPage.astro`, which holds their shared effective date: update it whenever either page's wording changes. |
 | `/thank-you` | Shown after a quote request is sent; not indexed or in the sitemap. |
-| `/api/lead` | Old lead endpoint, no longer used by the site (see "Lead pipeline"); not a page. |
 
 ## Navigation
 
@@ -60,9 +64,11 @@ hamburger menu instead. If you add another top-level nav item, re-check this at 
 
 ```bash
 npm install
-cp .dev.vars.example .dev.vars   # then fill in ZAPIER_LEAD_WEBHOOK_URL (see "Lead pipeline")
 npm run dev
 ```
+
+No secrets or environment settings are needed. The quote form on a local copy
+is the real one: submitting it creates a real lead in Housecall Pro.
 
 > **Note:** This repo currently lives under an iCloud Drive path
 > (`.../Mobile Documents/com~apple~CloudDocs/...`), which contains spaces. A bug in Astro 5's
@@ -81,35 +87,24 @@ The quote form on `/contact` and every service page is Housecall Pro's own
 [Lead Form](https://help.housecallpro.com/en/articles/10028154-lead-form), embedded by
 `src/components/LeadForm.astro` from `companyInfo.leadFormUrl`. Each submission creates a **Lead** in
 Housecall Pro. The form's fields, wording and redirect are edited in Housecall Pro under
-**Settings → Leads**; the redirect must point to `/thank-you/` on the live domain (update it when the
-domain changes), because that redirect is also what triggers the `generate_lead` analytics event.
+**Settings → Leads**; changes there show on the site without a deploy.
+
+- **Fields now:** first name, last name, phone, email, address, service details, best time to contact, plus an
+  optional checkbox for marketing texts. If the fields change, update "Information you give us" in the Privacy Policy.
+- **Redirect now:** `https://actionrenovations.net/thank-you`. Keep it pointing at the live domain: that redirect is
+  also what triggers the `generate_lead` analytics event.
 
 Housecall Pro's embed code comes with a second copy of `script.js`. Leave it out: see the comment in
 `LeadForm.astro`.
 
-**Previous route (no longer used by the site):** `/api/lead` → Zapier ("Webhooks to Housecall Pro") →
-Housecall Pro. Zapier's only Housecall Pro action is **Create Customer**; it can't create Leads. The
-endpoint and Zap can be removed once the Lead Form has proven itself. Creating Leads through Housecall
-Pro's API needs their MAX plan.
+**Why not Zapier or the API:** until 2026-12-31 the form went through Zapier, whose only Housecall Pro action is
+**Create Customer**; it can't create Leads. Creating Leads through Housecall Pro's API needs their MAX plan. The old
+endpoint is in the Git history (`src/pages/api/lead.ts`).
 
-### 2. Facebook / Instagram Lead Ads → Zapier → Housecall Pro (not yet built)
+### 2. Facebook, Instagram and Google lead ads (not built)
 
-1. New Zap: **Trigger = "Facebook Lead Ads" → "New Lead"** (pick the Page + Form).
-   Note: Facebook Lead Ads is a "Premium" Zapier app and may require a paid Zapier plan.
-2. Action = **Housecall Pro → Create Customer** (Zapier can't create Leads), mapping the ad form's fields the same way as the
-   website Zap, with `source` set to a static value of `"facebook"`.
-
-### 3. Google Ads Lead Form → Zapier → Housecall Pro (not yet built)
-
-1. New Zap: **Trigger = "Google Ads" → "New Lead Form Submission"**.
-2. Action = **Housecall Pro → Create Customer**, same field mapping, `source` = `"google"`.
-
-### Later: routing to a marketing team
-
-Once the marketing team's actual workflow is defined, this is the one place to change:
-`src/pages/api/lead.ts` (for website leads) and/or the Zaps above (for ad leads) can fan out to
-additional destinations — e.g. a Slack notification, an email via a transactional email API, or
-tagging the HCP lead for a specific pipeline/team member.
+Zapier can pass ad leads on ("Facebook Lead Ads" or "Google Ads" trigger), but only as Housecall Pro
+**customers**, not Leads. A simpler option that does create Leads is to point the ads at `/contact/`.
 
 ## Service area map
 
@@ -159,15 +154,9 @@ Booking config (token, org name, and the fallback booking-page URL) lives in `co
    that exact class name and force-overrides its CSS (to HCP's own blue), clobbering whatever
    styling you gave it. `BookOnlineButton.astro` deliberately omits that class — only your own
    `class` prop is applied.
-2. **The modal wouldn't render on `localhost` or the `*.pages.dev` preview domain.** Clicking does
-   correctly toggle HCP's widget container and inject an iframe pointing at the right booking URL
-   (confirmed via DOM inspection — `document.querySelector('.hcp-widget')` gets the
-   `hcp-widget--visible` class and a same-content iframe), but the iframe painted blank in both
-   environments. The likely cause is that HCP's booking iframe is domain-restricted (like an
-   `X-Frame-Options`/CSP `frame-ancestors` allowlist) to the business's actual registered domain,
-   which neither `localhost` nor a Cloudflare preview subdomain would satisfy. **This needs a real
-   test on `actionrenovations.net` once DNS is cut over** — if it's still blank there, check
-   Housecall Pro's booking widget settings for a domain allowlist.
+2. **The booking window can be blank on `localhost` and `*.pages.dev`.** It opens but shows nothing there, probably
+   because Housecall Pro limits it to the business's own domain. It works on `actionrenovations.net` (checked
+   2026-12-31), so test booking there.
 
 ## Analytics (Google Analytics 4)
 
@@ -198,11 +187,10 @@ soon as it runs.
 ## Customer Login (Housecall Pro portal)
 
 The header's "Customer Login" link (`companyInfo.customerPortalUrl` in `src/data/services.ts`)
-points at the Housecall Pro customer portal, matching what's on the live actionrenovations.net
-site today. The `token` query param is a **stable, per-account API key** (Housecall Pro calls it
-`customer_portal_api_key`), not a per-session/per-customer token — confirmed by inspecting the
-live site's widget config, where the same value is baked into the static page markup for every
-visitor. Safe to keep hardcoded as a permanent link.
+points at the Housecall Pro customer portal, carried over from the previous actionrenovations.net
+site. The `token` query param is a **stable, per-account API key** (Housecall Pro calls it
+`customer_portal_api_key`), not a per-session/per-customer token — the previous site
+had the same value in its page markup for every visitor. Safe to keep hardcoded as a permanent link.
 
 ## Images
 
@@ -210,7 +198,7 @@ Every photo in `public/images/` (hero, about, and all 9 service categories) is a
 stock photo from [Pexels](https://www.pexels.com) (Pexels License — free for commercial use, no
 attribution required). These are **not** photos of Action Renovations' actual completed work.
 
-The first version of this site pulled photos directly from the live actionrenovations.net CDN,
+The first version of this site pulled photos from the previous actionrenovations.net site,
 but those turned out to be stock images bundled with the Housecall Pro / Duda website template —
 licensed to that platform, not to Action Renovations, so reusing them on an independent site
 wasn't safe. They were replaced with the Pexels photos here instead.
@@ -287,8 +275,7 @@ Settings → Builds):
 > pushes stop showing up live, check the deployment list for failures first:
 > `npx wrangler pages deployment list --project-name=action-renovations`.
 
-The `ZAPIER_LEAD_WEBHOOK_URL` secret (see "Lead pipeline") lives on the Pages project, so it applies
-to Git builds with no extra setup. The CARTO key is in source (see "Service area map").
+The build needs no secrets. The CARTO key is in source (see "Service area map").
 
 **Manual deploy (fallback):** direct upload with Wrangler still works if you need to ship without
 pushing — build from a path without spaces (see the iCloud note under "Local development"), then:
@@ -299,12 +286,9 @@ npx wrangler pages deploy ./dist --project-name=action-renovations --branch=main
 
 ### Domains
 
-- **`actionrenos.com`** — already attached as a custom domain and serving this site.
-- **`actionrenovations.net`** — not cut over yet; still the old Duda site. When you do cut over, add
-  it under **Custom domains**. The old site's `/about-us` and `/contact-us` URLs are already
-  301-redirected to `/about/` and `/contact/` via `public/_redirects` (the other old URLs —
-  `/services`, `/service-area` — exist here under the same paths). The Astro Cloudflare adapter
-  reads that file and excludes those paths from the worker in `_routes.json`, so Pages applies
-  them; redirects for anything under `/api/*` wouldn't work, since the worker serves those.
-- `site` in `astro.config.mjs` (and so every page's canonical URL) is `https://actionrenovations.net`.
-  Change it if `actionrenos.com` is meant to be the long-term primary domain.
+- **`actionrenovations.net`** is the main domain. `www.` redirects to it, and `site` in `astro.config.mjs` (so every
+  page's canonical URL and the sitemap) uses it.
+- **`actionrenos.com`** serves the same site. The canonical URLs tell search engines that `actionrenovations.net` is
+  the original.
+- The previous site's `/about-us` and `/contact-us` URLs redirect to `/about/` and `/contact/` through
+  `public/_redirects`, which Pages applies itself.
